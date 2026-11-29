@@ -21,7 +21,7 @@
 - [Available Skills](#available-skills)
   - [3rd Party Skills](#3rd-party-skills)
 - [Star History](#star-history)
-- [Demo of `cmd-skills-dashboard`](#demo-of-cmd-skills-dashboard)
+- [Demo of `olsh-skill-skills-dashboard`](#demo-of-olsh-skill-skills-dashboard)
 - [How It Works](#how-it-works)
 
 ## Quickstart
@@ -38,45 +38,50 @@ Then ask your agent to run any installed skill:
 - _"generate skills dashboard"_
 
 > [!TIP]
-> Start with [`cmd-session-commit`](skills/cmd-session-commit/SKILL.md) — it turns every coding session into durable knowledge by extracting patterns, decisions, and gotchas into your `AGENTS.md`. Future sessions (and future agents) pick up right where you left off.
+> Start with [`olsh-skill-session-commit`](skills/olsh-skill-session-commit/SKILL.md) — it turns every coding session into durable knowledge by extracting patterns, decisions, and gotchas into your `AGENTS.md`. Future sessions (and future agents) pick up right where you left off.
 
 ## Available Skills
 
+Each personal skill uses the same lowercase `olsh-skill-<name>` directory, invocation name, and Codex display title. The catalog is the source of truth for the public set; on a workstation, `make link-skills` links the catalog directly instead of making copies.
+
 | Skill | Description |
 | ----- | ----------- |
-| [`cmd-agent-persona-set`](skills/cmd-agent-persona-set/SKILL.md) | Prime the agent with a behavioral persona for the conversation |
-| [`cmd-code-what`](skills/cmd-code-what/SKILL.md) | Catch the user up on session activity in 3-5 ultra-tight `**label**: explanation` bullets |
-| [`cmd-codex-review-plan`](skills/cmd-codex-review-plan/SKILL.md) | Get a second-opinion plan review from Codex (`codex exec`) before exiting plan mode |
-| [`cmd-codex-review-unstaged`](skills/cmd-codex-review-unstaged/SKILL.md) | Have Codex review the working-tree diff and synthesize a prioritized iteration plan |
-| [`cmd-docs-idiot-proof`](skills/cmd-docs-idiot-proof/SKILL.md) | Simplify documentation for clarity and scannability with approval-gated edits |
-| [`cmd-done-check`](skills/cmd-done-check/SKILL.md) | Ask the agent whether it finished everything — a lightweight completeness gate for any task |
-| [`cmd-email-md`](skills/cmd-email-md/SKILL.md) | Convert markdown to email-safe HTML with inline styles and cross-client compatibility |
-| [`cmd-gh-issue`](skills/cmd-gh-issue/SKILL.md) | Create structured GitHub issues from conversation context using `gh` CLI |
-| [`cmd-golden-tests`](skills/cmd-golden-tests/SKILL.md) | Set up or extend golden/snapshot tests: fixture design, Makefile targets, snapshot storage, diff workflow, and update protocol |
-| [`cmd-latest-msg`](skills/cmd-latest-msg/SKILL.md) | Store or retrieve the latest agent message to `/tmp/agents/{agent}/` |
-| [`cmd-makefile`](skills/cmd-makefile/SKILL.md) | Create or improve Makefiles with templates (python-uv, fastapi, nodejs, go, flutter), generated `##@` section help, and generated `TODO.md` |
-| [`cmd-makefile-improve`](skills/cmd-makefile-improve/SKILL.md) | Review Makefile foundations and propose approval-gated improvements to helpers, templates, tests, and docs |
-| [`cmd-mermaid-render`](skills/cmd-mermaid-render/SKILL.md) | Render and display Mermaid diagrams inline in iTerm2 or Ghostty |
-| [`cmd-olshanskify`](skills/cmd-olshanskify/SKILL.md) | Apply Olshansky's personal style to docs, code, blog posts, or presentations via templates |
-| [`cmd-plan-store`](skills/cmd-plan-store/SKILL.md) | Capture conversation plans, decisions, and action items into structured markdown in `plans/` |
-| [`cmd-pr-build-context`](skills/cmd-pr-build-context/SKILL.md) | Build high-signal PR context with diff analysis, risk assessment, and discussion questions |
-| [`cmd-pr-conflict-resolver`](skills/cmd-pr-conflict-resolver/SKILL.md) | Resolve merge conflicts with context-aware 3-tier classification and escalation |
-| [`cmd-pr-description`](skills/cmd-pr-description/SKILL.md) | Generate concise PR descriptions by analyzing the diff against a base branch |
-| [`cmd-pr-edgecase`](skills/cmd-pr-edgecase/SKILL.md) | Review branch changes for test gaps, logic edge cases, and failure modes |
-| [`cmd-pr-follow-up`](skills/cmd-pr-follow-up/SKILL.md) | Post-implementation reflection — surface missed work, simplifications, and idiomatic fixes |
-| [`cmd-pr-gh-comments`](skills/cmd-pr-gh-comments/SKILL.md) | Holistically triage PR comments with line-range context, adjacent sweeps, approval-gated resolution, and cmd-olshanskify updates for @olshansk feedback |
-| [`cmd-pr-review-prepare`](skills/cmd-pr-review-prepare/SKILL.md) | Prepare branch for code review by building context and identifying issues |
-| [`cmd-pr-scope-sweep`](skills/cmd-pr-scope-sweep/SKILL.md) | Final pass to identify missed items, edge cases, and risks before closing scope |
-| [`cmd-pr-sculpt-code`](skills/cmd-pr-sculpt-code/SKILL.md) | Reshape code for readability, naming, structure, TODOs, and reduced surface area |
-| [`cmd-pr-test-plan`](skills/cmd-pr-test-plan/SKILL.md) | Generate manual test plans with verified commands and pass/fail criteria |
-| [`cmd-productionize`](skills/cmd-productionize/SKILL.md) | Transform apps into production-ready deployments with framework-specific optimization |
-| [`cmd-review-chain-halt`](skills/cmd-review-chain-halt/SKILL.md) | Review protocol code for chain halt risks, non-determinism, and onchain behavior bugs |
-| [`cmd-review-rfc`](skills/cmd-review-rfc/SKILL.md) | Review RFCs for problem clarity, compliance, security, and performance using SCQA |
-| [`cmd-session-commit`](skills/cmd-session-commit/SKILL.md) | Capture session learnings and update `AGENTS.md` safely |
-| [`cmd-skills-dashboard`](skills/cmd-skills-dashboard/SKILL.md) | Scrape skills.sh and generate an interactive HTML dashboard of the ecosystem |
-| [`cmd-skills-local-repo`](skills/cmd-skills-local-repo/SKILL.md) | Scaffold cross-tool repo-local skills with canonical source in `.agents/skills/` and symlinks |
-| [`cmd-skills-review`](skills/cmd-skills-review/SKILL.md) | Audit personal skills for redundancy, verbosity, and weak triggers via a Claude→Codex loop with approval-gated edits |
-| [`cmd-write-proofread`](skills/cmd-write-proofread/SKILL.md) | Proofread publishable writing for mechanical errors, clarity, structure, logic, weak arguments, links, and image/text consistency |
+| [`olsh-skill-agent-persona-set`](skills/olsh-skill-agent-persona-set/SKILL.md) | Prime the agent with a behavioral persona for the conversation |
+| [`olsh-skill-code-what`](skills/olsh-skill-code-what/SKILL.md) | Catch the user up on session activity in 3-5 ultra-tight `**label**: explanation` bullets |
+| [`olsh-skill-codex-review-plan`](skills/olsh-skill-codex-review-plan/SKILL.md) | Get a second-opinion plan review from Codex (`codex exec`) before exiting plan mode |
+| [`olsh-skill-codex-review-unstaged`](skills/olsh-skill-codex-review-unstaged/SKILL.md) | Have Codex review the working-tree diff and synthesize a prioritized iteration plan |
+| [`olsh-skill-docs-idiot-proof`](skills/olsh-skill-docs-idiot-proof/SKILL.md) | Simplify documentation for clarity and scannability with approval-gated edits |
+| [`olsh-skill-done-check`](skills/olsh-skill-done-check/SKILL.md) | Ask the agent whether it finished everything — a lightweight completeness gate for any task |
+| [`olsh-skill-email-md`](skills/olsh-skill-email-md/SKILL.md) | Convert markdown to email-safe HTML with inline styles and cross-client compatibility |
+| [`olsh-skill-gh-issue`](skills/olsh-skill-gh-issue/SKILL.md) | Create structured GitHub issues from conversation context using `gh` CLI |
+| [`olsh-skill-golden-tests`](skills/olsh-skill-golden-tests/SKILL.md) | Set up or extend golden/snapshot tests: fixture design, Makefile targets, snapshot storage, diff workflow, and update protocol |
+| [`olsh-skill-latest-msg`](skills/olsh-skill-latest-msg/SKILL.md) | Store or retrieve the latest agent message to `/tmp/agents/{agent}/` |
+| [`olsh-skill-makefile`](skills/olsh-skill-makefile/SKILL.md) | Create or improve Makefiles with templates (python-uv, fastapi, nodejs, go, flutter), generated `##@` section help, and generated `TODO.md` |
+| [`olsh-skill-makefile-improve`](skills/olsh-skill-makefile-improve/SKILL.md) | Review Makefile foundations and propose approval-gated improvements to helpers, templates, tests, and docs |
+| [`olsh-skill-mermaid-render`](skills/olsh-skill-mermaid-render/SKILL.md) | Render and display Mermaid diagrams inline in iTerm2 or Ghostty |
+| [`olsh-skill-olshanskify`](skills/olsh-skill-olshanskify/SKILL.md) | Apply Olshansky's personal style to docs, code, blog posts, or presentations via templates |
+| [`olsh-skill-plan-store`](skills/olsh-skill-plan-store/SKILL.md) | Capture conversation plans, decisions, and action items into structured markdown in `plans/` |
+| [`olsh-skill-pr-build-context`](skills/olsh-skill-pr-build-context/SKILL.md) | Build high-signal PR context with diff analysis, risk assessment, and discussion questions |
+| [`olsh-skill-pr-conflict-resolver`](skills/olsh-skill-pr-conflict-resolver/SKILL.md) | Resolve merge conflicts with context-aware 3-tier classification and escalation |
+| [`olsh-skill-pr-description`](skills/olsh-skill-pr-description/SKILL.md) | Generate concise PR descriptions by analyzing the diff against a base branch |
+| [`olsh-skill-pr-edgecase`](skills/olsh-skill-pr-edgecase/SKILL.md) | Review branch changes for test gaps, logic edge cases, and failure modes |
+| [`olsh-skill-pr-follow-up`](skills/olsh-skill-pr-follow-up/SKILL.md) | Post-implementation reflection — surface missed work, simplifications, and idiomatic fixes |
+| [`olsh-skill-pr-gh-comments`](skills/olsh-skill-pr-gh-comments/SKILL.md) | Holistically triage PR comments with line-range context, adjacent sweeps, approval-gated resolution, and olsh-skill-olshanskify updates for @olshansk feedback |
+| [`olsh-skill-pr-review-prepare`](skills/olsh-skill-pr-review-prepare/SKILL.md) | Prepare branch for code review by building context and identifying issues |
+| [`olsh-skill-pr-scope-sweep`](skills/olsh-skill-pr-scope-sweep/SKILL.md) | Final pass to identify missed items, edge cases, and risks before closing scope |
+| [`olsh-skill-pr-sculpt-code`](skills/olsh-skill-pr-sculpt-code/SKILL.md) | Reshape code for readability, naming, structure, TODOs, and reduced surface area |
+| [`olsh-skill-pr-test-plan`](skills/olsh-skill-pr-test-plan/SKILL.md) | Generate manual test plans with verified commands and pass/fail criteria |
+| [`olsh-skill-productionize`](skills/olsh-skill-productionize/SKILL.md) | Transform apps into production-ready deployments with framework-specific optimization |
+| [`olsh-skill-review-chain-halt`](skills/olsh-skill-review-chain-halt/SKILL.md) | Review protocol code for chain halt risks, non-determinism, and onchain behavior bugs |
+| [`olsh-skill-review-rfc`](skills/olsh-skill-review-rfc/SKILL.md) | Review RFCs for problem clarity, compliance, security, and performance using SCQA |
+| [`olsh-skill-session-commit`](skills/olsh-skill-session-commit/SKILL.md) | Capture session learnings and update `AGENTS.md` safely |
+| [`olsh-skill-skills-dashboard`](skills/olsh-skill-skills-dashboard/SKILL.md) | Scrape skills.sh and generate an interactive HTML dashboard of the ecosystem |
+| [`olsh-skill-skills-local-repo`](skills/olsh-skill-skills-local-repo/SKILL.md) | Scaffold cross-tool repo-local skills with canonical source in `.agents/skills/` and symlinks |
+| [`olsh-skill-skills-review`](skills/olsh-skill-skills-review/SKILL.md) | Audit personal skills for redundancy, verbosity, and weak triggers via a Claude→Codex loop with approval-gated edits |
+| [`olsh-skill-write-proofread`](skills/olsh-skill-write-proofread/SKILL.md) | Proofread publishable writing for mechanical errors, clarity, structure, logic, weak arguments, links, and image/text consistency |
+
+| [`olsh-skill-prepare-for-new-project`](skills/olsh-skill-prepare-for-new-project/SKILL.md) | Prepare a new software side project for dot, from a dedicated durable thread and isolated repository through reuse research, design alignment, Makefile, AGENTS.md, and a committed initial plan |
+| [`olsh-skill-review-amex-offers`](skills/olsh-skill-review-amex-offers/SKILL.md) | Prioritize Amex offers from emails or screenshots and explain how to enroll manually. Use for Amex Offers enrollment, reviews of enrolled deals, and recurring best-offer notifications, especially Amazon or Nordstrom rewards |
 
 ### 3rd Party Skills
 
@@ -90,11 +95,11 @@ Install skills from other publishers with `npx skills add <publisher>/<repo>`.
 
 [![Star History Chart](https://api.star-history.com/svg?repos=olshansk/agent-skills&type=date&legend=top-left)](https://www.star-history.com/#olshansk/agent-skills&type=date&legend=top-left)
 
-## Demo of `cmd-skills-dashboard`
+## Demo of `olsh-skill-skills-dashboard`
 
 A live dashboard of the skills.sh ecosystem is available at **[skills-dashboard.olshansky.info](https://skills-dashboard.olshansky.info/)**.
 
-It shows publisher distribution, install counts, top skills, and the long-tail power law of adoption. Regenerate it yourself with the `cmd-skills-dashboard` skill.
+It shows publisher distribution, install counts, top skills, and the long-tail power law of adoption. Regenerate it yourself with the `olsh-skill-skills-dashboard` skill.
 
 ![Skills Dashboard](skills-dashboard.png)
 

@@ -192,7 +192,7 @@ publish: ## Install all skills globally via npx (for skills.sh telemetry), then 
 
 ##@ 🧪 Testing
 
-STRESS_SKILL ?= cmd-pr-conflict-resolver
+STRESS_SKILL ?= olsh-skill-pr-conflict-resolver
 STRESS_COUNT ?= 50
 
 .PHONY: stress-install
@@ -255,4 +255,4 @@ HELP_ICON ?= 🧠
 HELP_TAGLINE ?= Skills, configuration, testing, and repository information.
 HELP_WIDTH ?= 46
 HELP_PAD ?= 24
-include skills/cmd-makefile/modules/help.mk
+include skills/olsh-skill-makefile/modules/help.mk
