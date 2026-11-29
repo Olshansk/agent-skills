@@ -1,0 +1,4 @@
+interface:
+  display_name: "olsh-skill-blogtrottr-add"
+  short_description: "Add existing RSS feeds to Blogtrottr email delivery"
+  default_prompt: "Use $olsh-skill-blogtrottr-add to add these existing feeds to my Blogtrottr account and verify their delivery settings."

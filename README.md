@@ -47,6 +47,7 @@ Each personal skill uses the same lowercase `olsh-skill-<name>` directory, invoc
 | Skill | Description |
 | ----- | ----------- |
 | [`olsh-skill-agent-persona-set`](skills/olsh-skill-agent-persona-set/SKILL.md) | Prime the agent with a behavioral persona for the conversation |
+| [`olsh-skill-blogtrottr-add`](skills/olsh-skill-blogtrottr-add/SKILL.md) | Add existing RSS/Atom feeds to Blogtrottr with duplicate checks and verified email delivery |
 | [`olsh-skill-code-what`](skills/olsh-skill-code-what/SKILL.md) | Catch the user up on session activity in 3-5 ultra-tight `**label**: explanation` bullets |
 | [`olsh-skill-codex-review-plan`](skills/olsh-skill-codex-review-plan/SKILL.md) | Get a second-opinion plan review from Codex (`codex exec`) before exiting plan mode |
 | [`olsh-skill-codex-review-unstaged`](skills/olsh-skill-codex-review-unstaged/SKILL.md) | Have Codex review the working-tree diff and synthesize a prioritized iteration plan |
