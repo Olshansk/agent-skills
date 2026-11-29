@@ -142,6 +142,10 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 - Reference skill: `olsh-skill-makefile/` contains Makefile conventions, templates, and patterns.
 - Review skill: `olsh-skill-makefile-improve/` audits that foundation and proposes approval-gated iterations.
 
+### Task skills <!-- omit in toc -->
+
+- [`olsh-skill-blogtrottr-add`](../skills/olsh-skill-blogtrottr-add/SKILL.md) — Add existing RSS/Atom feeds to Blogtrottr and verify subscription status and delivery settings.
+
 ## Communication Format Preferences
 
 **Default to tables** whenever presenting structured data. Prefer a table over a bullet list whenever there are 3+ items with 2+ attributes.
