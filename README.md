@@ -62,6 +62,7 @@ Each personal skill uses the same lowercase `olsh-skill-<name>` directory, invoc
 | [`olsh-skill-mermaid-render`](skills/olsh-skill-mermaid-render/SKILL.md) | Render and display Mermaid diagrams inline in iTerm2 or Ghostty |
 | [`olsh-skill-olshanskify`](skills/olsh-skill-olshanskify/SKILL.md) | Apply Olshansky's personal style to docs, code, blog posts, or presentations via templates |
 | [`olsh-skill-plan-store`](skills/olsh-skill-plan-store/SKILL.md) | Capture conversation plans, decisions, and action items into structured markdown in `plans/` |
+| [`olsh-skill-post-dot-review`](skills/olsh-skill-post-dot-review/SKILL.md) | Copyedit a blog draft inline, give optional content feedback, and sync the draft PR |
 | [`olsh-skill-pr-build-context`](skills/olsh-skill-pr-build-context/SKILL.md) | Build high-signal PR context with diff analysis, risk assessment, and discussion questions |
 | [`olsh-skill-pr-conflict-resolver`](skills/olsh-skill-pr-conflict-resolver/SKILL.md) | Resolve merge conflicts with context-aware 3-tier classification and escalation |
 | [`olsh-skill-pr-description`](skills/olsh-skill-pr-description/SKILL.md) | Generate concise PR descriptions by analyzing the diff against a base branch |
