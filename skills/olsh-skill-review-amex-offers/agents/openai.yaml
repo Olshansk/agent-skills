@@ -1,0 +1,13 @@
+interface:
+  display_name: "olsh-skill-review-amex-offers"
+  short_description: Prioritize valuable Amex offers
+  default_prompt: Use $olsh-skill-review-amex-offers to prioritize the offers I share.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,13 @@
+interface:
+  display_name: "olsh-skill-prepare-for-new-project"
+  short_description: Set up a project, align the design, commit the plan
+  default_prompt: Use $olsh-skill-prepare-for-new-project to prepare a new project before implementation.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

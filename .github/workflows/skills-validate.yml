@@ -25,7 +25,7 @@ jobs:
       - name: Validate skill frontmatter
         run: |
           python -c "
-          import yaml, pathlib, sys
+          import yaml, pathlib, re, sys
           errors = []
           for skill_md in pathlib.Path('skills').rglob('SKILL.md'):
               text = skill_md.read_text()
@@ -42,6 +42,14 @@ jobs:
               if not meta.get('description'):
                   errors.append(f'{skill_md}: missing description')
               expected = skill_md.parent.name
+              if not re.fullmatch(r'olsh-skill-[a-z0-9]+(?:-[a-z0-9]+)*', expected) or len(expected) > 64:
+                  errors.append(f'{skill_md}: use olsh-skill-<kebab-name> and at most 64 characters')
+              config = skill_md.parent / 'agents' / 'openai.yaml'
+              interface = (yaml.safe_load(config.read_text()) or {}).get('interface', {}) if config.is_file() else {}
+              if interface.get('display_name') != expected:
+                  errors.append(f'{config}: display_name must match {expected}')
+              if not any(line in (f'# {expected}', f'# {expected} <!-- omit in toc -->') for line in parts[2].splitlines()):
+                  errors.append(f'{skill_md}: the title must match {expected}')
               if meta.get('name') != expected:
                   errors.append(f'{skill_md}: name \"{meta.get(\"name\")}\" != directory \"{expected}\"')
           if errors:

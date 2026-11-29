@@ -134,13 +134,13 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 - When any personal skill changes, update `~/workspace/agent-skills/README.md` and relevant agent metadata so the skill stays discoverable.
 - Runtime path `~/.claude/skills/` contains symlinks back to the repo via `make link-skills`; never edit runtime symlink targets directly.
 - After `npx skills add olshansk/agent-skills`, run `make link-skills` in `~/workspace/agent-skills` to restore direct symlinks.
-- Skill directories contain `SKILL.md` with YAML frontmatter. Most `cmd-*` skills have `disable-model-invocation: true`; `cmd-plan-store` may auto-trigger on phrases like "store this plan" or "save this plan for later".
+- Skill directories contain `SKILL.md` with YAML frontmatter. Most `olsh-skill-*` skills have `disable-model-invocation: true`; `olsh-skill-plan-store` may auto-trigger on phrases like "store this plan" or "save this plan for later".
 - Naming conventions:
-  - Personal global skills always use `cmd-`.
+  - Personal global skills use `olsh-skill-<kebab-name>` for the directory, frontmatter name, and display title.
   - Repo-specific skills use the repo name prefix, or ask if ambiguous.
 - See `../README.md#available-skills` for the canonical skill catalog.
-- Reference skill: `cmd-makefile/` contains Makefile conventions, templates, and patterns.
-- Review skill: `cmd-makefile-improve/` audits that foundation and proposes approval-gated iterations.
+- Reference skill: `olsh-skill-makefile/` contains Makefile conventions, templates, and patterns.
+- Review skill: `olsh-skill-makefile-improve/` audits that foundation and proposes approval-gated iterations.
 
 ## Communication Format Preferences
 

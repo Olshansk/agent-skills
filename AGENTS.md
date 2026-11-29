@@ -14,7 +14,7 @@
 - Canonical distribution path: `npx skills add olshansk/agent-skills`
 - Follows the [Agent Skills](https://agentskills.io/home) pattern, inspired by [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 - Live dashboard: [skills-dashboard.olshansky.info](https://skills-dashboard.olshansky.info/)
-- Skills: `session-commit`, `skills-dashboard`
+- Skills: `olsh-skill-session-commit`, `olsh-skill-skills-dashboard`
 
 ## Source of Truth
 
@@ -49,9 +49,9 @@ Sources (in priority order):
 
 - `agents/` — global agent instructions (`AGENTS.md`, `MEMORIES.md`), symlinked to `~/.claude/`, `~/.codex/`, `~/.gemini/`
 - `skills/` — installable skills
-  - `session-commit`, `skills-dashboard` — **Polished** (official distribution)
-  - `cmd-*` — **Personal** (local use, slash-command style)
-  - `makefile` — **Personal** (template-driven Makefile creation)
+  - `olsh-skill-session-commit`, `olsh-skill-skills-dashboard` — **Polished** (official distribution)
+  - `olsh-skill-*` — **Personal** (local use, slash-command style)
+  - `olsh-skill-makefile` — **Personal** (template-driven Makefile creation)
 - `personal/` — personal configurations and references (ignored by git)
   - `configs/` — tool configuration snapshots (Claude, Gemini, Codex)
 - `~/workspace/configs` — canonical workstation configuration; use `make config-review`, `make config-backup`, `make config-snapshot`, and `make config-setup` for its workflows.
@@ -61,10 +61,10 @@ Sources (in priority order):
 
 ## Dashboard Workflow
 
-- The `skills-dashboard` skill has a scraper script at `skills/skills-dashboard/scripts/scrape_and_build.py`
-- The installed skill copy lives at `~/.claude/skills/skills-dashboard/scripts/scrape_and_build.py`
-- After modifying the script, sync the repo copy: `cp ~/.claude/skills/skills-dashboard/scripts/scrape_and_build.py skills/skills-dashboard/scripts/`
-- After regenerating, always copy to root: `cp skills/skills-dashboard/index.html index.html`
+- The `olsh-skill-skills-dashboard` skill has a scraper script at `skills/olsh-skill-skills-dashboard/scripts/scrape_and_build.py`
+- The installed skill copy lives at `~/.claude/skills/olsh-skill-skills-dashboard/scripts/scrape_and_build.py`
+- After modifying the script, sync the repo copy: `cp ~/.claude/skills/olsh-skill-skills-dashboard/scripts/scrape_and_build.py skills/olsh-skill-skills-dashboard/scripts/`
+- After regenerating, always copy to root: `cp skills/olsh-skill-skills-dashboard/index.html index.html`
 - GitHub Pages serves from root `index.html` — the live site at `skills-dashboard.olshansky.info` won't update until this file is pushed
 - GitHub Pages CDN caches aggressively; use `?v=N` query param or hard refresh to verify updates
 
@@ -99,9 +99,9 @@ skills/<skill-name>/
 - When `agents/openai.yaml` is present, `interface.display_name` must exactly match the skill directory name so Codex autocomplete shows the invocation name
 
 **Naming conventions:**
-- Personal global skills: always prefix with `cmd-`
+- Personal global skills: use `olsh-skill-<kebab-name>` for the directory, frontmatter name, and display title.
 - Repo-specific skills: prefix with the repo name (e.g., `grove-`, `pocket-`) or ask if ambiguous
-- No `cmd-` prefix for polished distribution skills intended for public install
+- Personal skills published here use the same name in Codex and GitHub.
 
 Scripts:
 
