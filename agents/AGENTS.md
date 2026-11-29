@@ -145,6 +145,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 ### Task skills <!-- omit in toc -->
 
 - [`olsh-skill-blogtrottr-add`](../skills/olsh-skill-blogtrottr-add/SKILL.md) — Add existing RSS/Atom feeds to Blogtrottr and verify subscription status and delivery settings.
+- [`olsh-skill-post-dot-review`](../skills/olsh-skill-post-dot-review/SKILL.md) — Copyedit blog drafts, give optional Hacker News reader feedback, and sync the draft PR.
 
 ## Communication Format Preferences
 
