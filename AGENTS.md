@@ -35,8 +35,10 @@
 
 Sources (in priority order):
   1. ~/.agents/skills/<name>/        ← third-party (linked first)
-  2. ~/workspace/agent-skills/skills/<name>/  ← repo (linked second, wins on conflict)
+  2. ~/workspace/agent-skills/skills/<name>/  ← repo (takes precedence)
 ```
+
+The target also links this repo’s skills into `~/.agents/skills/` for Codex user-scope discovery.
 
 - Repo skills override third-party skills of the same name
 - Third-party-only skills (e.g. `grove`, `gstack`) are visible to all tools
@@ -99,7 +101,7 @@ skills/<skill-name>/
 - When `agents/openai.yaml` is present, `interface.display_name` must exactly match the skill directory name so Codex autocomplete shows the invocation name
 
 **Naming conventions:**
-- Personal global skills: use `olsh-skill-<kebab-name>` for the directory, frontmatter name, and display title.
+- Personal global skills use the same lowercase `olsh-skill-<kebab-name>` slug for the directory, frontmatter `name`, first Markdown heading, and Codex `interface.display_name`.
 - Repo-specific skills: prefix with the repo name (e.g., `grove-`, `pocket-`) or ask if ambiguous
 - Personal skills published here use the same name in Codex and GitHub.
 
@@ -118,7 +120,9 @@ Whenever any skill is added, edited, or removed in `skills/`, update **all** of 
 3. **`make link-skills`** — run to create or clean up symlinks
 4. **Verify** — confirm the skill appears (or is removed) in `~/.claude/skills/` after linking
 
-For personal skills, do not treat `README.md` or tool metadata as optional. If a skill is only for local slash-command use, it still needs the README row and agent metadata to stay discoverable.
+Personal skills include a README row and `agents/openai.yaml` even when they are only invoked explicitly.
+
+Keep reusable Codex customizations and global agent instructions in this repository. Run `make test` and `make link-skills`, verify the Codex links, then commit and push the changes.
 
 After installing/removing 3rd-party skills (`npx skills add ...`), run `make sync-external-skills` to refresh the "3rd Party Skills" table in `README.md` (auto-generated between `<!-- BEGIN: 3rd-party-skills -->` markers from `~/.agents/skills/`).
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "olsh-skill-macbook-authentication"
+  short_description: "Assist with an authorized MacBook sign-in"

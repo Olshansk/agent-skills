@@ -83,7 +83,7 @@ Use command examples only when they add task-specific value; avoid long command 
 
 ## Git Workflow Integration
 
-- **User commits manually:** Do not ask "should I commit?" or offer to commit.
+- **Default:** The user commits manually. Follow the standing commit-and-push instruction for personal Codex customizations in [Custom Skills](#custom-skills).
 - Conventional commit format: `type(scope): description`.
 - Emoji prefixes: ✨ feat, 🐛 fix, 📝 docs, ♻️ refactor.
 - Run quality checks before commits.
@@ -132,11 +132,13 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 
 - When asked to update, edit, or create a skill, always work in `~/workspace/agent-skills/skills/<skill-name>/` regardless of current directory.
 - When any personal skill changes, update `~/workspace/agent-skills/README.md` and relevant agent metadata so the skill stays discoverable.
-- Runtime path `~/.claude/skills/` contains symlinks back to the repo via `make link-skills`; never edit runtime symlink targets directly.
+- Keep reusable personal Codex customizations, including skills, shared prompts, global agent instructions, and Codex skill metadata, in `~/workspace/agent-skills`. Workstation settings belong in `~/workspace/configs`.
+- After creating or changing a personal Codex customization, validate it, sync the installed version from `agent-skills`, then commit and push the repository change.
+- Use `make link-skills` in `~/workspace/agent-skills` to install personal skills and global instructions through symlinks in Codex, Claude, and Gemini. Edit the repository source.
 - After `npx skills add olshansk/agent-skills`, run `make link-skills` in `~/workspace/agent-skills` to restore direct symlinks.
 - Skill directories contain `SKILL.md` with YAML frontmatter. Most `olsh-skill-*` skills have `disable-model-invocation: true`; `olsh-skill-plan-store` may auto-trigger on phrases like "store this plan" or "save this plan for later".
 - Naming conventions:
-  - Personal global skills use `olsh-skill-<kebab-name>` for the directory, frontmatter name, and display title.
+  - Personal global skills use the same lowercase `olsh-skill-<kebab-name>` slug in the directory, `SKILL.md` frontmatter `name`, top-level Markdown title, and Codex `agents/openai.yaml` field `interface.display_name`.
   - Repo-specific skills use the repo name prefix, or ask if ambiguous.
 - See `../README.md#available-skills` for the canonical skill catalog.
 - Reference skill: `olsh-skill-makefile/` contains Makefile conventions, templates, and patterns.
@@ -144,8 +146,12 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 
 ### Task skills <!-- omit in toc -->
 
+- [`olsh-skill-blog-editor`](../skills/olsh-skill-blog-editor/SKILL.md) — Make minimal, voice-preserving edits to a blog post or a specified section.
 - [`olsh-skill-blogtrottr-add`](../skills/olsh-skill-blogtrottr-add/SKILL.md) — Add existing RSS/Atom feeds to Blogtrottr and verify subscription status and delivery settings.
+- [`olsh-skill-macbook-authentication`](../skills/olsh-skill-macbook-authentication/SKILL.md) — Use the connected MacBook and saved sign-in to help with an explicitly requested login.
+- [`olsh-skill-milestone-reviewer`](../skills/olsh-skill-milestone-reviewer/SKILL.md) — Perform a read-only milestone audit of a repository.
 - [`olsh-skill-post-dot-review`](../skills/olsh-skill-post-dot-review/SKILL.md) — Copyedit blog drafts, give optional Hacker News reader feedback, and sync the draft PR.
+- [`olsh-skill-todo-list`](../skills/olsh-skill-todo-list/SKILL.md) — Capture and organize concrete follow-up tasks in Todoist.
 
 ## Communication Format Preferences
 

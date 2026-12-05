@@ -14,7 +14,7 @@ RESET := \033[0m
 
 REPO_SKILLS := $(CURDIR)/skills
 REPO_AGENTS := $(CURDIR)/agents
-THIRDPARTY_SKILLS := $(HOME)/.agents/skills
+USER_SKILLS := $(HOME)/.agents/skills
 SKILL_LOCKFILE := $(HOME)/.agents/.skill-lock.json
 REPO_SOURCE := olshansk/agent-skills
 SHARE_TARGETS := $(HOME)/.gemini/antigravity/skills $(HOME)/.codex/skills
@@ -33,14 +33,14 @@ DRY_RUN ?= 0
 ALL_TARGETS := $(HOME)/.claude/skills $(SHARE_TARGETS)
 
 .PHONY: link-skills
-link-skills: ## Symlink repo + third-party skills into Claude, Gemini, and Codex
+link-skills: ## Install repo links for Codex, Claude, and Gemini
 	@echo "=== Cleaning stale installed repo skills ==="; \
-	if [ -f "$(SKILL_LOCKFILE)" ] && command -v jq >/dev/null 2>&1 && [ -d "$(THIRDPARTY_SKILLS)" ]; then \
+	if [ -f "$(SKILL_LOCKFILE)" ] && command -v jq >/dev/null 2>&1 && [ -d "$(USER_SKILLS)" ]; then \
 		jq -r --arg source "$(REPO_SOURCE)" '.skills | to_entries[] | select(.value.source == $$source) | .key' "$(SKILL_LOCKFILE)" | while IFS= read -r name; do \
 			[ -n "$$name" ] || continue; \
 			case "$$name" in */*) continue ;; esac; \
 			[ -d "$(REPO_SKILLS)/$$name" ] && continue; \
-			installed="$(THIRDPARTY_SKILLS)/$$name"; \
+			installed="$(USER_SKILLS)/$$name"; \
 			[ -e "$$installed" ] || [ -L "$$installed" ] || continue; \
 			rm -rf "$$installed"; \
 			echo "  - $$name (stale repo install)"; \
@@ -48,12 +48,14 @@ link-skills: ## Symlink repo + third-party skills into Claude, Gemini, and Codex
 	else \
 		echo "  Skipped: jq or skill lockfile unavailable"; \
 	fi
-	@for target_dir in $(ALL_TARGETS); do \
+	@for target_dir in $(ALL_TARGETS) "$(USER_SKILLS)"; do \
 		mkdir -p "$$target_dir"; \
 		echo "=== $$target_dir ==="; \
-		if [ -d "$(THIRDPARTY_SKILLS)" ]; then \
-			for skill in $(THIRDPARTY_SKILLS)/*/; do \
+		if [ "$$target_dir" != "$(USER_SKILLS)" ] && [ -d "$(USER_SKILLS)" ]; then \
+			for skill in "$(USER_SKILLS)"/*/; do \
+				[ -d "$$skill" ] || continue; \
 				name=$$(basename "$$skill"); \
+				[ -d "$(REPO_SKILLS)/$$name" ] && continue; \
 				link="$$target_dir/$$name"; \
 				if [ -L "$$link" ]; then \
 					current=$$(readlink "$$link"); \
@@ -93,7 +95,7 @@ link-skills: ## Symlink repo + third-party skills into Claude, Gemini, and Codex
 		done; \
 		for link in "$$target_dir"/*; do \
 			[ -L "$$link" ] || continue; \
-			readlink "$$link" | grep -q -e "$(REPO_SKILLS)" -e "$(THIRDPARTY_SKILLS)" || continue; \
+			readlink "$$link" | grep -q -e "$(REPO_SKILLS)" -e "$(USER_SKILLS)" || continue; \
 			[ -e "$$link" ] || { echo "  - $$(basename $$link) (stale)"; rm -f "$$link"; }; \
 		done; \
 	done

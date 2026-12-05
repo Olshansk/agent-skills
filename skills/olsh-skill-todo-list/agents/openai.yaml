@@ -1,0 +1,3 @@
+interface:
+  display_name: "olsh-skill-todo-list"
+  short_description: "Capture and organize Daniel's Todoist tasks"

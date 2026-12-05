@@ -1,0 +1,5 @@
+interface:
+  display_name: "olsh-skill-blog-editor"
+  short_description: "Edit blog prose while preserving voice"
+policy:
+  allow_implicit_invocation: false

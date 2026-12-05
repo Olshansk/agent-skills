@@ -42,11 +42,12 @@ Then ask your agent to run any installed skill:
 
 ## Available Skills
 
-Each personal skill uses the same lowercase `olsh-skill-<name>` directory, invocation name, and Codex display title. The catalog is the source of truth for the public set; on a workstation, `make link-skills` links the catalog directly instead of making copies.
+Each personal skill uses the same lowercase `olsh-skill-<name>` for its directory, invocation name, Markdown title, and Codex display title. Edit reusable Codex customizations here, run `make test` and `make link-skills`, then commit and push.
 
 | Skill | Description |
 | ----- | ----------- |
 | [`olsh-skill-agent-persona-set`](skills/olsh-skill-agent-persona-set/SKILL.md) | Prime the agent with a behavioral persona for the conversation |
+| [`olsh-skill-blog-editor`](skills/olsh-skill-blog-editor/SKILL.md) | Make minimal, voice-preserving edits to a blog post or a specified section |
 | [`olsh-skill-blogtrottr-add`](skills/olsh-skill-blogtrottr-add/SKILL.md) | Add existing RSS/Atom feeds to Blogtrottr with duplicate checks and verified email delivery |
 | [`olsh-skill-code-what`](skills/olsh-skill-code-what/SKILL.md) | Catch the user up on session activity in 3-5 ultra-tight `**label**: explanation` bullets |
 | [`olsh-skill-codex-review-plan`](skills/olsh-skill-codex-review-plan/SKILL.md) | Get a second-opinion plan review from Codex (`codex exec`) before exiting plan mode |
@@ -57,9 +58,11 @@ Each personal skill uses the same lowercase `olsh-skill-<name>` directory, invoc
 | [`olsh-skill-gh-issue`](skills/olsh-skill-gh-issue/SKILL.md) | Create structured GitHub issues from conversation context using `gh` CLI |
 | [`olsh-skill-golden-tests`](skills/olsh-skill-golden-tests/SKILL.md) | Set up or extend golden/snapshot tests: fixture design, Makefile targets, snapshot storage, diff workflow, and update protocol |
 | [`olsh-skill-latest-msg`](skills/olsh-skill-latest-msg/SKILL.md) | Store or retrieve the latest agent message to `/tmp/agents/{agent}/` |
+| [`olsh-skill-macbook-authentication`](skills/olsh-skill-macbook-authentication/SKILL.md) | Use the connected MacBook and saved sign-in to help with an explicitly requested login |
 | [`olsh-skill-makefile`](skills/olsh-skill-makefile/SKILL.md) | Create or improve Makefiles with templates (python-uv, fastapi, nodejs, go, flutter), generated `##@` section help, and generated `TODO.md` |
 | [`olsh-skill-makefile-improve`](skills/olsh-skill-makefile-improve/SKILL.md) | Review Makefile foundations and propose approval-gated improvements to helpers, templates, tests, and docs |
 | [`olsh-skill-mermaid-render`](skills/olsh-skill-mermaid-render/SKILL.md) | Render and display Mermaid diagrams inline in iTerm2 or Ghostty |
+| [`olsh-skill-milestone-reviewer`](skills/olsh-skill-milestone-reviewer/SKILL.md) | Perform a read-only milestone audit of a repository |
 | [`olsh-skill-olshanskify`](skills/olsh-skill-olshanskify/SKILL.md) | Apply Olshansky's personal style to docs, code, blog posts, or presentations via templates |
 | [`olsh-skill-plan-store`](skills/olsh-skill-plan-store/SKILL.md) | Capture conversation plans, decisions, and action items into structured markdown in `plans/` |
 | [`olsh-skill-post-dot-review`](skills/olsh-skill-post-dot-review/SKILL.md) | Copyedit a blog draft inline, give optional content feedback, and sync the draft PR |
@@ -73,17 +76,17 @@ Each personal skill uses the same lowercase `olsh-skill-<name>` directory, invoc
 | [`olsh-skill-pr-scope-sweep`](skills/olsh-skill-pr-scope-sweep/SKILL.md) | Final pass to identify missed items, edge cases, and risks before closing scope |
 | [`olsh-skill-pr-sculpt-code`](skills/olsh-skill-pr-sculpt-code/SKILL.md) | Reshape code for readability, naming, structure, TODOs, and reduced surface area |
 | [`olsh-skill-pr-test-plan`](skills/olsh-skill-pr-test-plan/SKILL.md) | Generate manual test plans with verified commands and pass/fail criteria |
+| [`olsh-skill-prepare-for-new-project`](skills/olsh-skill-prepare-for-new-project/SKILL.md) | Prepare a new software side project for dot, from a dedicated durable thread and isolated repository through reuse research, design alignment, Makefile, AGENTS.md, and a committed initial plan |
 | [`olsh-skill-productionize`](skills/olsh-skill-productionize/SKILL.md) | Transform apps into production-ready deployments with framework-specific optimization |
+| [`olsh-skill-review-amex-offers`](skills/olsh-skill-review-amex-offers/SKILL.md) | Prioritize Amex offers from emails or screenshots and explain how to enroll manually. Use for Amex Offers enrollment, reviews of enrolled deals, and recurring best-offer notifications, especially Amazon or Nordstrom rewards |
 | [`olsh-skill-review-chain-halt`](skills/olsh-skill-review-chain-halt/SKILL.md) | Review protocol code for chain halt risks, non-determinism, and onchain behavior bugs |
 | [`olsh-skill-review-rfc`](skills/olsh-skill-review-rfc/SKILL.md) | Review RFCs for problem clarity, compliance, security, and performance using SCQA |
 | [`olsh-skill-session-commit`](skills/olsh-skill-session-commit/SKILL.md) | Capture session learnings and update `AGENTS.md` safely |
 | [`olsh-skill-skills-dashboard`](skills/olsh-skill-skills-dashboard/SKILL.md) | Scrape skills.sh and generate an interactive HTML dashboard of the ecosystem |
 | [`olsh-skill-skills-local-repo`](skills/olsh-skill-skills-local-repo/SKILL.md) | Scaffold cross-tool repo-local skills with canonical source in `.agents/skills/` and symlinks |
 | [`olsh-skill-skills-review`](skills/olsh-skill-skills-review/SKILL.md) | Audit personal skills for redundancy, verbosity, and weak triggers via a Claude→Codex loop with approval-gated edits |
+| [`olsh-skill-todo-list`](skills/olsh-skill-todo-list/SKILL.md) | Capture and organize concrete follow-up tasks in Todoist |
 | [`olsh-skill-write-proofread`](skills/olsh-skill-write-proofread/SKILL.md) | Proofread publishable writing for mechanical errors, clarity, structure, logic, weak arguments, links, and image/text consistency |
-
-| [`olsh-skill-prepare-for-new-project`](skills/olsh-skill-prepare-for-new-project/SKILL.md) | Prepare a new software side project for dot, from a dedicated durable thread and isolated repository through reuse research, design alignment, Makefile, AGENTS.md, and a committed initial plan |
-| [`olsh-skill-review-amex-offers`](skills/olsh-skill-review-amex-offers/SKILL.md) | Prioritize Amex offers from emails or screenshots and explain how to enroll manually. Use for Amex Offers enrollment, reviews of enrolled deals, and recurring best-offer notifications, especially Amazon or Nordstrom rewards |
 
 ### 3rd Party Skills
 
@@ -117,7 +120,7 @@ graph TB
     classDef dotdir fill:#fadbd8,stroke:#e74c3c,stroke-width:2px,color:#000
 
     subgraph sources["Source of Truth"]
-        thirdparty["~/.agents/skills/*<br/>(third-party skills)"]
+        shared["~/.agents/skills/*<br/>(Codex user discovery and third-party installations)"]
         repo["~/workspace/agent-skills/<br/>·  skills/*  ·  agents/*  ·<br/>(your skills)"]
     end
 
@@ -146,12 +149,13 @@ graph TB
     repo -->|"AGENTS.md"| codex_md
     repo -->|"MEMORIES.md"| gemini_md
 
-    thirdparty -->|"symlink"| claude_skills
-    thirdparty -->|"symlink"| gemini_skills
-    thirdparty -->|"symlink"| codex_skills
+    repo -->|"personal skill symlinks"| shared
+    shared -->|"third-party symlinks"| claude_skills
+    shared -->|"third-party symlinks"| gemini_skills
+    shared -->|"third-party symlinks"| codex_skills
 
     class repo workspace
-    class thirdparty,claude_skills,claude_md,gemini_skills,gemini_md,codex_skills,codex_md dotdir
+    class shared,claude_skills,claude_md,gemini_skills,gemini_md,codex_skills,codex_md dotdir
 ```
 
 | Skill type      | Source of truth       | Installed via      | Symlink target                      |
@@ -194,7 +198,7 @@ graph LR
 
 | Target             | Description                                                      |
 | ------------------ | ---------------------------------------------------------------- |
-| `make link-skills` | Symlink repo + third-party skills into Claude, Gemini, and Codex |
+| `make link-skills` | Install personal skill links for Codex, Claude, and Gemini |
 | `make list-skills` | List all skills with descriptions                                |
 | `make config-review` | Review workstation configuration drift without changing files |
 | `make config-secrets-check` | Scan tracked workstation configuration for literal secrets |
