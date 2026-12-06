@@ -1,0 +1,3 @@
+interface:
+  display_name: "olsh-skill-lets-write"
+  short_description: "Find five TIX drafts and open their Markdown"

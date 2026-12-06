@@ -148,6 +148,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 
 - [`olsh-skill-blog-editor`](../skills/olsh-skill-blog-editor/SKILL.md) — Make minimal, voice-preserving edits to a blog post or a specified section.
 - [`olsh-skill-blogtrottr-add`](../skills/olsh-skill-blogtrottr-add/SKILL.md) — Add existing RSS/Atom feeds to Blogtrottr and verify subscription status and delivery settings.
+- [`olsh-skill-lets-write`](../skills/olsh-skill-lets-write/SKILL.md) — Find the five newest TIX drafts with links to their PRs and editable Markdown files.
 - [`olsh-skill-macbook-authentication`](../skills/olsh-skill-macbook-authentication/SKILL.md) — Use the connected MacBook and saved sign-in to help with an explicitly requested login.
 - [`olsh-skill-milestone-reviewer`](../skills/olsh-skill-milestone-reviewer/SKILL.md) — Perform a read-only milestone audit of a repository.
 - [`olsh-skill-post-dot-review`](../skills/olsh-skill-post-dot-review/SKILL.md) — Copyedit blog drafts, give optional Hacker News reader feedback, and sync the draft PR.
