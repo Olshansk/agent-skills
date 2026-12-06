@@ -155,44 +155,12 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 
 ## Communication Format Preferences
 
-**Default to tables** whenever presenting structured data. Prefer a table over a bullet list whenever there are 3+ items with 2+ attributes.
-
-**Always use color-coded severity emoji** in a `Severity` column for any table that contains items needing attention. Add a numbered `#` column as the first column, then `Severity`, so rows are easy to reference. Never bury risk in prose paragraphs.
-
-| # | Severity | Meaning | When to use |
-|---|---|---|---|
-| 1 | 🔴 | Critical / blocking | Stop and act now; tests broken, data loss risk, merge blocked |
-| 2 | 🟠 | High | Fix before merging; likely regression or behavior change |
-| 3 | 🟡 | Medium | Review soon; non-blocking but needs eyes |
-| 4 | 🟢 | Good / informational | No action needed; explicit all-clear |
-| 5 | ✅ | Success | Task completed cleanly |
-| 6 | ❌ | Failure | Task failed or item is broken |
-| 7 | ⚠️ | Cascading / unknown | Side-effects outside the immediate scope |
-
-**Rules:**
-
-- Any output section that contains risk items MUST use this color system — not free-form prose.
-- For any risk, status, decision, or review table, the first column MUST be numbered `#`; put severity/status in the second column.
-- When a section has zero risk items, end it with an explicit 🟢 all-clear line rather than omitting the section.
-- Never mix severity into bullet prose when a table fits.
-
-**Markdown table preview files:**
-
-- When a response includes a Markdown table that is wide or important enough to reuse/share, or has at least 4 columns or at least 6 rows, also write that table to `/tmp/table_<YYYYMMDD_HHMMSS>_<randomsuffix>.md`.
-- Write the exact Markdown table the user sees, preserving links, inline code, and emoji. If the table needs context, add one short Markdown heading above it in the temp file.
-- Immediately below the table in the chat response, add a preview tip using the actual file path.
-- Tip format: `💡 Tip: view the formatted table by running mdtt /tmp/table_20260516_143022_a7f3.md`
-- Example filename: `/tmp/table_20260516_143022_a7f3.md`
-- Only show the `mdtt` tip after the file is created. Skip temp-file creation for small/simple tables, sensitive content, code/documentation examples, and tasks where the user explicitly requests no filesystem writes.
-
-| Use case | Preferred shape |
-|---|---|
-| Test results | Matrix with `#`, ✅/❌/🔴/⏭️ status, and one-line details |
-| Before/after diffs | Feature diff table with `#` and severity emoji |
-| Behavioral matrices | Config/env combinations mapped to expected behavior |
-| Bug summaries | Table with `#`, 🔴/🟡 severity, Bug, Root Cause, Fix columns |
-| Cascading impact | Table with `#`, 🔴/🟡/🟢 Risk, File, Why, Action columns |
-| Planning/comparison | Tables when comparing 3+ items across 2+ dimensions |
+- Lead with the answer, result, or decision needed.
+- Default to short bullets with one point each. Use clear, numbered headings for separate topics.
+- Keep the context needed to act or verify. Include more detail when asked or when it changes the decision.
+- Use emoji to make status and risks easy to scan. 🔴 Blocking, 🟠 high, 🟡 review, 🟢 all clear, ✅ done, ❌ failed, ⚠️ uncertain, ⏭️ skipped.
+- Use a compact table when it makes comparison or lookup easier. For risk, status, decision, and review tables, put `#` first and severity or status second.
+- Create a Markdown table preview and include the `mdtt` tip when the user asks for a preview or a reusable table file.
 
 ## General Guidelines in Code
 
