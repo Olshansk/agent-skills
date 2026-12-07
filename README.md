@@ -86,6 +86,7 @@ Each personal skill uses the same lowercase `olsh-skill-<name>` for its director
 | [`olsh-skill-skills-dashboard`](skills/olsh-skill-skills-dashboard/SKILL.md) | Scrape skills.sh and generate an interactive HTML dashboard of the ecosystem |
 | [`olsh-skill-skills-local-repo`](skills/olsh-skill-skills-local-repo/SKILL.md) | Scaffold cross-tool repo-local skills with canonical source in `.agents/skills/` and symlinks |
 | [`olsh-skill-skills-review`](skills/olsh-skill-skills-review/SKILL.md) | Audit personal skills for redundancy, verbosity, and weak triggers via a Claude→Codex loop with approval-gated edits |
+| [`olsh-skill-socratic-tutor`](skills/olsh-skill-socratic-tutor/SKILL.md) | Tutor through one question at a time, a skill map, and spaced review |
 | [`olsh-skill-todo-list`](skills/olsh-skill-todo-list/SKILL.md) | Capture and organize concrete follow-up tasks in Todoist |
 | [`olsh-skill-write-proofread`](skills/olsh-skill-write-proofread/SKILL.md) | Proofread publishable writing for mechanical errors, clarity, structure, logic, weak arguments, links, and image/text consistency |
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "olsh-skill-socratic-tutor"
+  short_description: "Learn through diagnostics, questions, and spaced review"
