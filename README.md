@@ -77,7 +77,7 @@ Each personal skill uses the same lowercase `olsh-skill-<name>` for its director
 | [`olsh-skill-pr-scope-sweep`](skills/olsh-skill-pr-scope-sweep/SKILL.md) | Final pass to identify missed items, edge cases, and risks before closing scope |
 | [`olsh-skill-pr-sculpt-code`](skills/olsh-skill-pr-sculpt-code/SKILL.md) | Reshape code for readability, naming, structure, TODOs, and reduced surface area |
 | [`olsh-skill-pr-test-plan`](skills/olsh-skill-pr-test-plan/SKILL.md) | Generate manual test plans with verified commands and pass/fail criteria |
-| [`olsh-skill-prepare-for-new-project`](skills/olsh-skill-prepare-for-new-project/SKILL.md) | Prepare a new software side project for dot, from a dedicated durable thread and isolated repository through reuse research, design alignment, Makefile, AGENTS.md, and a committed initial plan |
+| [`olsh-skill-prepare-for-new-project`](skills/olsh-skill-prepare-for-new-project/SKILL.md) | Review a proposed file tree, reuse choices, visual walkthrough and fixture-based tests before bootstrapping an approved project |
 | [`olsh-skill-productionize`](skills/olsh-skill-productionize/SKILL.md) | Transform apps into production-ready deployments with framework-specific optimization |
 | [`olsh-skill-review-amex-offers`](skills/olsh-skill-review-amex-offers/SKILL.md) | Prioritize Amex offers from emails or screenshots and explain how to enroll manually. Use for Amex Offers enrollment, reviews of enrolled deals, and recurring best-offer notifications, especially Amazon or Nordstrom rewards |
 | [`olsh-skill-review-chain-halt`](skills/olsh-skill-review-chain-halt/SKILL.md) | Review protocol code for chain halt risks, non-determinism, and onchain behavior bugs |

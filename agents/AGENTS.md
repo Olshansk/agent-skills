@@ -24,6 +24,8 @@
 - Prefer standard or open source libraries/tools over reinventing them.
 - Focus on solving the problem, not cleverness.
 - Optimize for simplicity and speed to resolution.
+- Prefer small files with one clear responsibility and descriptive, language-appropriate names such as `validate_manifest.py`.
+- For new projects, recommend the structure, show the user journey and define end-to-end fixtures before implementation. Use the new-project skill for the review and setup workflow.
 
 ## Python
 
@@ -152,6 +154,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 - [`olsh-skill-macbook-authentication`](../skills/olsh-skill-macbook-authentication/SKILL.md) — Use the connected MacBook and saved sign-in to help with an explicitly requested login.
 - [`olsh-skill-milestone-reviewer`](../skills/olsh-skill-milestone-reviewer/SKILL.md) — Perform a read-only milestone audit of a repository.
 - [`olsh-skill-post-dot-review`](../skills/olsh-skill-post-dot-review/SKILL.md) — Copyedit blog drafts, give optional Hacker News reader feedback, and sync the draft PR.
+- [`olsh-skill-prepare-for-new-project`](../skills/olsh-skill-prepare-for-new-project/SKILL.md) — Propose structure, visuals and fixture-based tests, then bootstrap the approved project.
 - [`olsh-skill-socratic-tutor`](../skills/olsh-skill-socratic-tutor/SKILL.md) — Teach a topic through diagnostic questions, a skill map, and spaced review.
 - [`olsh-skill-todo-list`](../skills/olsh-skill-todo-list/SKILL.md) — Capture and organize concrete follow-up tasks in Todoist.
 

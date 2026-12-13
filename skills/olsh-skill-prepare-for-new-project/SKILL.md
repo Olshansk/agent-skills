@@ -1,18 +1,20 @@
 ---
 name: olsh-skill-prepare-for-new-project
-description: Prepare a new software side project for dot, from a dedicated durable thread and isolated repository through reuse research, design alignment, Makefile, AGENTS.md, and a committed initial plan. Use when the user asks to start a new project, prepare a repo, turn an idea into a coding plan, or bootstrap a project before handing implementation to a worker.
+description: Prepare a new project for dot. Research reuse, recommend a file tree, show the end-to-end journey and UI mockups, define fixture-based tests and bootstrap the approved plan. Use when the user asks to plan a new project, prepare a repo or turn an idea into an implementation handoff.
 ---
 
 # olsh-skill-prepare-for-new-project
 
-Turn a conversation into an inspectable, version-controlled project before writing the application. Keep the user’s conversation responsive while an independently scoped worker handles setup or implementation. Do not mistake a proposed plan, a cloud task, or a local scaffold for a working application.
+First distinguish design review, repository setup and implementation. Honor the scope already authorized.
+When the user asks to see a plan first, research and present the review outside the proposed checkout. Defer project creation, invitations, installs and application changes until aligned.
+Reuse explicit decisions and approvals. A working mockup demonstrates a proposal, and a scaffold records it. Report native or live behavior only after verifying it.
 
 ## 1. Establish the project and execution location
 
 - Extract the intended outcome, examples, constraints, and existing decisions from the conversation. Ask only for material missing information; do not re-ask settled questions.
-- Create or reuse a dedicated durable project thread using available thread tools. Native ephemeral subagents are workers, not a substitute for that durable thread. Avoid duplicate threads after retries; record the actual thread ID/link.
+- Reuse the current dedicated chat or locate an existing one. Create a new durable chat only when requested. Record the actual chat ID/link when available. A temporary worker does not replace it.
 - Explicitly identify the chosen execution environment, account/workspace, computer (local user laptop versus cloud), and exact absolute project directory. Inspect available environments rather than implying access to a laptop or another account.
-- Create an isolated, clearly named repository directory without overwriting unrelated work. If access is blocked, record the exact required action and continue only independent authorized work; do not silently move the authoritative project elsewhere.
+- Check `~/workspace/<repo-name>` for an existing checkout and inspect remotes before choosing a permanent location. Follow any explicitly requested location. During design review, label the proposed path and keep previews in the chat workspace.
 - Inspect root and parent AGENTS.md instructions. Read representative existing user repositories and Makefiles to reuse their conventions; do not modify those repositories. If unavailable, label a minimal proposed convention instead of claiming a match.
 
 ## 2. Research reuse before building
@@ -24,7 +26,14 @@ Turn a conversation into an inspectable, version-controlled project before writi
 
 ## 3. Align a small testable design
 
-Write a concise design in the repository, using these files when useful:
+Use the [design review guide](references/design-review.md) to deliver a concrete proposal before implementation.
+
+1. Recommend the smallest practical file tree, naming responsibilities, dependencies, shared tooling and what stays project-specific.
+2. Show a rendered end-to-end flow. For UI projects, include a storyboard, a visual for every proposed page or surface, meaningful failure states, colors and configuration defaults.
+3. Work through one representative input, independent ground truth, expected output and the end-to-end test that will verify it. Identify the replay and review process.
+4. Summarize tradeoffs, assumptions and decisions requiring alignment. In a plan-first request, stop here with the review artifacts and proposed next action.
+
+Once repository setup is in scope, preserve the design in the repository, using these files when useful:
 
 - `README.md`: purpose, current status, location, prerequisites, quick start and explicit limitations.
 - `PLAN.md`: goals/non-goals, constraints, architecture and data flow, selected dependencies, first MVP, acceptance tests, phases, unresolved decisions and blockers.
@@ -50,6 +59,9 @@ These are project-specific requirements, not mandatory architecture for unrelate
 
 ## 4. Bootstrap and commit the plan
 
+- Create the agreed isolated directory only after checking for existing work. Keep a working project in its permanent location. Report any location or access blocker and continue independent authorized work.
+- Verify the selected host can enforce the requested visibility and roles before creation or invitations. Never silently broaden access. Distinguish an invitation from accepted, verified access. Keep personal addresses and private project details out of reusable examples.
+
 - Initialize every new project on `main` explicitly with `git init --initial-branch=main <project-directory>`; do not rely on machine defaults or change global Git configuration. Inspect existing state first and preserve user changes. If this setup created the repository on another branch, rename that branch with `git branch -m main` only after checking that `main` does not already exist. Do not force a rename or rename branches in unrelated existing repositories. Stage explicit project files, never unrelated paths or secrets.
 - Add `.gitignore` before generating data or installing dependencies. Do not commit credentials, caches, downloaded content or bulky generated artifacts.
 - Provide an ergonomic `Makefile` using the user’s conventions: discoverable help and relevant setup, test, lint, run/serve or domain-specific targets. Clearly mark unimplemented targets; do not present dry runs as implemented functionality.
@@ -68,7 +80,7 @@ Keep the main conversation available. The coordinating dot owns results, blocker
 
 ## Completion receipt
 
-Report only verified facts:
+For design-only work, link the review, name the recommendation and open decisions, and state which setup steps are pending. For authorized setup, report only verified facts:
 
 - Durable thread and exact local/cloud project location.
 - Reuse choice and key design decisions.

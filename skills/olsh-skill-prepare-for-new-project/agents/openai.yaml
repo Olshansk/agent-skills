@@ -1,7 +1,7 @@
 interface:
   display_name: "olsh-skill-prepare-for-new-project"
-  short_description: Set up a project, align the design, commit the plan
-  default_prompt: Use $olsh-skill-prepare-for-new-project to prepare a new project before implementation.
+  short_description: Plan structure, visuals, fixtures and project setup
+  default_prompt: Use $olsh-skill-prepare-for-new-project to research reuse, propose a file tree, show the end-to-end flow and define test fixtures before authorized setup.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
