@@ -1,3 +1,3 @@
 interface:
   display_name: "olsh-skill-macbook-authentication"
-  short_description: "Use provider-first sign-in on the MacBook"
+  short_description: "Prefer @Browser for isolated MacBook sign-ins"
