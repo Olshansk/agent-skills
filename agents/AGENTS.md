@@ -8,6 +8,7 @@
 - [Git Workflow Integration](#git-workflow-integration)
 - [Global Configs](#global-configs)
 - [MCP Server Management](#mcp-server-management)
+- [Authorized Website Sign-In](#authorized-website-sign-in)
 - [Context Loading Strategy](#context-loading-strategy)
 - [Development Commands](#development-commands)
 - [Custom Skills](#custom-skills)
@@ -112,6 +113,11 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 - Review configuration differences across Claude Desktop, Cursor, and VS Code.
 - Switch between local development and global npm packages as needed.
 
+## Authorized Website Sign-In
+
+- Reuse a signed-in session for the intended account. If a login is needed, try **Continue with Google** or **Continue with GitHub** first, then email, then Google Voice for supported SMS verification.
+- Use provider-offered skip options only when they do not change security settings. Follow required verification, never bypass it, and avoid prompting for routine steps. Use the [authentication skill](../skills/olsh-skill-macbook-authentication/SKILL.md) for code handling and private handoff.
+
 ## Context Loading Strategy
 
 1. Read `README.md` and `AGENTS.md` or the tool-specific instruction file.
@@ -151,7 +157,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 - [`olsh-skill-blog-editor`](../skills/olsh-skill-blog-editor/SKILL.md) — Make minimal, voice-preserving edits to a blog post or a specified section.
 - [`olsh-skill-blogtrottr-add`](../skills/olsh-skill-blogtrottr-add/SKILL.md) — Add existing RSS/Atom feeds to Blogtrottr and verify subscription status and delivery settings.
 - [`olsh-skill-lets-write`](../skills/olsh-skill-lets-write/SKILL.md) — Find the five newest TIX drafts with links to their PRs and editable Markdown files.
-- [`olsh-skill-macbook-authentication`](../skills/olsh-skill-macbook-authentication/SKILL.md) — Use the connected MacBook and saved sign-in to help with an explicitly requested login.
+- [`olsh-skill-macbook-authentication`](../skills/olsh-skill-macbook-authentication/SKILL.md) — Use Google or GitHub first for authorized MacBook sign-ins, then email or Google Voice.
 - [`olsh-skill-milestone-reviewer`](../skills/olsh-skill-milestone-reviewer/SKILL.md) — Perform a read-only milestone audit of a repository.
 - [`olsh-skill-post-dot-review`](../skills/olsh-skill-post-dot-review/SKILL.md) — Copyedit blog drafts, give optional Hacker News reader feedback, and sync the draft PR.
 - [`olsh-skill-prepare-for-new-project`](../skills/olsh-skill-prepare-for-new-project/SKILL.md) — Propose structure, visuals and fixture-based tests, then bootstrap the approved project.

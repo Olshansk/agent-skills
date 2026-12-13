@@ -59,7 +59,7 @@ Each personal skill uses the same lowercase `olsh-skill-<name>` for its director
 | [`olsh-skill-golden-tests`](skills/olsh-skill-golden-tests/SKILL.md) | Set up or extend golden/snapshot tests: fixture design, Makefile targets, snapshot storage, diff workflow, and update protocol |
 | [`olsh-skill-latest-msg`](skills/olsh-skill-latest-msg/SKILL.md) | Store or retrieve the latest agent message to `/tmp/agents/{agent}/` |
 | [`olsh-skill-lets-write`](skills/olsh-skill-lets-write/SKILL.md) | Find the five newest TIX drafts and link their GitHub PRs and editable local Markdown |
-| [`olsh-skill-macbook-authentication`](skills/olsh-skill-macbook-authentication/SKILL.md) | Use the connected MacBook and saved sign-in to help with an explicitly requested login |
+| [`olsh-skill-macbook-authentication`](skills/olsh-skill-macbook-authentication/SKILL.md) | Use Google or GitHub first for authorized MacBook sign-ins, then email or Google Voice |
 | [`olsh-skill-makefile`](skills/olsh-skill-makefile/SKILL.md) | Create or improve Makefiles with templates (python-uv, fastapi, nodejs, go, flutter), generated `##@` section help, and generated `TODO.md` |
 | [`olsh-skill-makefile-improve`](skills/olsh-skill-makefile-improve/SKILL.md) | Review Makefile foundations and propose approval-gated improvements to helpers, templates, tests, and docs |
 | [`olsh-skill-mermaid-render`](skills/olsh-skill-mermaid-render/SKILL.md) | Render and display Mermaid diagrams inline in iTerm2 or Ghostty |
