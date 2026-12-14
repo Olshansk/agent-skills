@@ -1,0 +1,29 @@
+.rv{scroll-margin-top:115px;margin:1rem 0;border-radius:14px;background:#102c35;color:#dbe9ec;overflow:hidden;min-width:0}
+.rv .rv-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:12px 16px;background:#193b45}
+.rv .rv-bar strong{margin-right:auto;color:white;font:600 14px/1.5 system-ui;overflow-wrap:anywhere}
+.rv .rv-bar button{cursor:pointer;padding:5px 9px;background:#264b55;color:#fff;border:1px solid #4b6c74;border-radius:6px;font:500 12px/1.5 system-ui}
+.rv .rv-bar button:hover{background:#315966}
+.rv :focus-visible{outline:2px solid #5ffad0;outline-offset:1px}
+.rv .rv-body{background:#102c35;padding:16px 18px;overflow:auto;max-height:min(73vh,700px);font:14px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace}
+.rv .rv-row,.rv .rv-row>summary,.rv .rv-end{padding:0;margin:0;border:0;text-align:left;font:inherit;letter-spacing:normal;color:inherit;overflow-wrap:anywhere}
+.rv .rv-row .rv-row{margin-left:1.45em}
+.rv div.rv-row,.rv .rv-end{padding-left:1.15em}
+.rv summary{cursor:pointer;list-style:none}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary:before{content:'▸';display:inline-block;width:1.15em;color:#9dbbc4}
+.rv details[open]>summary:before{content:'▾'}
+.rv details[open]>summary>.rv-fold{display:none}
+.rv summary:hover{background:#24434d;border-radius:4px}
+.rv .rv-fold{color:#adbfcc}
+.rv .rv-key{color:#92d9ff}
+.rv .rv-string{color:#86edbf}
+.rv .rv-number{color:#ffd18f}
+.rv .rv-boolean,.rv .rv-object{color:#f3b8fc}
+.rv .rv-dir>summary{font-weight:650;color:#7fe9d1}
+.rv .rv-file{display:flex;align-items:baseline;gap:.75em}
+.rv .rv-type{flex:none;min-width:4em;border-radius:4px;padding:.12em .42em;background:#344e59;color:#fff;font:600 10px/1.6 system-ui;text-align:center;text-transform:uppercase}
+.rv .rv-type:is([data-type=json],[data-type=yml],[data-type=yaml]){color:#ffdf97;background:#514434}
+.rv .rv-type:is([data-type=cs],[data-type=swift],[data-type=py],[data-type=js]){color:#ecd3ff;background:#47365e}
+.rv .rv-type:is([data-type=md],[data-type=html],[data-type=mmd]){color:#ade1ff;background:#214d6c}
+.rv textarea{width:100%;min-height:8em}
+@media(max-width:560px){.rv .rv-bar strong{width:100%}.rv .rv-body{background:#102c35;padding:12px 8px;font-size:12px}.rv .rv-row .rv-row{margin-left:.95em}.rv .rv-bar{padding:12px 10px}.rv .rv-bar button{padding:6px}}

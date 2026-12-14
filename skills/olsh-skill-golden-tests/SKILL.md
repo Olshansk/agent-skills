@@ -1,6 +1,6 @@
 ---
 name: olsh-skill-golden-tests
-description: "Set up or extend golden/snapshot tests for a project. Covers fixture design, Makefile targets, snapshot storage, diff workflow, and update protocol."
+description: "Set up or extend golden/snapshot tests for a project. Covers typed replay fixtures, Makefile targets, snapshot storage, diff workflow, and update protocol."
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 ---
 
@@ -171,6 +171,13 @@ CLI flags:
 ```
 
 ---
+
+## Typed replay inputs
+
+- **Keep inputs separate.** Use `replay.<kind>.fixture.json` for an input channel, alongside the case’s expected output, ground truth and synthetic or recorded sources.
+- **Identify each stream.** Record case ID, kind, schema version, provenance, relative time unit, ordering and adapter. Validate payloads and reject unknown types and versions.
+- **Choose applicable adapters.** Use deterministic scenes for `screen`, offline sanitized exchanges for `network` and normalized actions with target and cleanup for `computer_use`. Add other kinds with a schema, adapter and example.
+- **Verify independently.** Never report a visualization of expected output as an observed run. Keep recordings consented and sanitized, reviewer status explicit and actual results outside the fixture directory.
 
 ## What NOT to Put in a Golden
 

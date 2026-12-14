@@ -1,2 +1,4 @@
 interface:
   display_name: "olsh-skill-docs-idiot-proof"
+  short_description: "Make text and HTML easier to scan and navigate"
+  default_prompt: "Use $olsh-skill-docs-idiot-proof to review the summaries, diagrams, disclosures and structured data in these docs."

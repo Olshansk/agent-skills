@@ -1,7 +1,6 @@
 ---
 name: olsh-skill-docs-idiot-proof
-description: Simplify documentation for clarity and scannability with approval-gated edits
-disable-model-invocation: false
+description: Review Markdown and HTML documentation for scannability, diagrams and expandable examples with approval-gated edits
 ---
 
 # olsh-skill-docs-idiot-proof
@@ -40,7 +39,11 @@ Use this command to write or rewrite documentation so it is simple, fast to scan
 - Maximize copy-paste command snippets.
 - Prefer short sections and concise language.
 - Use Markdown tables when information is structured.
-- Use Mermaid diagrams when they improve understanding of flow or architecture.
+- **Summarize first.** Use 1–5 short bullets, bold lead words and consistent numeric units. Put context before diagrams and blocks.
+- **Use vertical diagrams.** Choose sequence diagrams for flows and component diagrams for architecture. Use HTML, SVG or Mermaid at a readable size.
+- **Make details optional.** Group related settings in a muted gray HTML panel. Use disclosures and labeled information buttons operable by hover, focus and touch.
+- **Highlight data.** Use JSON fences and fold long examples in Markdown. HTML JSON and schemas need syntax colors, nested object and array toggles, expand/collapse all and exact copy. File trees need folder and file type labels as well as colors.
+- **Verify readability.** Check narrow and wide layouts, keyboard navigation and essential instructions with optional sections closed.
 - Avoid unnecessary sections.
 - Avoid "Optional" sections unless they represent an actual alternate path.
 - Put superfluous/background material at the end.
@@ -106,5 +109,5 @@ Detailed explanation here.
 
 ## Deliverable
 
-- Return the final output as Markdown (`.md`).
+- Default to Markdown. Preserve requested HTML, interactive or other output formats.
 - Keep all important content, but simplify, reorder, and prioritize for quick execution.

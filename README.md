@@ -52,11 +52,11 @@ Each personal skill uses the same lowercase `olsh-skill-<name>` for its director
 | [`olsh-skill-code-what`](skills/olsh-skill-code-what/SKILL.md) | Catch the user up on session activity in 3-5 ultra-tight `**label**: explanation` bullets |
 | [`olsh-skill-codex-review-plan`](skills/olsh-skill-codex-review-plan/SKILL.md) | Get a second-opinion plan review from Codex (`codex exec`) before exiting plan mode |
 | [`olsh-skill-codex-review-unstaged`](skills/olsh-skill-codex-review-unstaged/SKILL.md) | Have Codex review the working-tree diff and synthesize a prioritized iteration plan |
-| [`olsh-skill-docs-idiot-proof`](skills/olsh-skill-docs-idiot-proof/SKILL.md) | Simplify documentation for clarity and scannability with approval-gated edits |
+| [`olsh-skill-docs-idiot-proof`](skills/olsh-skill-docs-idiot-proof/SKILL.md) | Review Markdown and HTML for scannability, accessible diagrams and expandable examples with approval-gated edits |
 | [`olsh-skill-done-check`](skills/olsh-skill-done-check/SKILL.md) | Ask the agent whether it finished everything — a lightweight completeness gate for any task |
 | [`olsh-skill-email-md`](skills/olsh-skill-email-md/SKILL.md) | Convert markdown to email-safe HTML with inline styles and cross-client compatibility |
 | [`olsh-skill-gh-issue`](skills/olsh-skill-gh-issue/SKILL.md) | Create structured GitHub issues from conversation context using `gh` CLI |
-| [`olsh-skill-golden-tests`](skills/olsh-skill-golden-tests/SKILL.md) | Set up or extend golden/snapshot tests: fixture design, Makefile targets, snapshot storage, diff workflow, and update protocol |
+| [`olsh-skill-golden-tests`](skills/olsh-skill-golden-tests/SKILL.md) | Design golden tests and typed replay fixtures, with Make targets, snapshot storage, diff review and controlled updates |
 | [`olsh-skill-latest-msg`](skills/olsh-skill-latest-msg/SKILL.md) | Store or retrieve the latest agent message to `/tmp/agents/{agent}/` |
 | [`olsh-skill-lets-write`](skills/olsh-skill-lets-write/SKILL.md) | Find the five newest TIX drafts and link their GitHub PRs and editable local Markdown |
 | [`olsh-skill-macbook-authentication`](skills/olsh-skill-macbook-authentication/SKILL.md) | Prefer an isolated `@Browser` session for authorized sign-ins. Try Google or GitHub first, then email or Google Voice. |
@@ -77,7 +77,7 @@ Each personal skill uses the same lowercase `olsh-skill-<name>` for its director
 | [`olsh-skill-pr-scope-sweep`](skills/olsh-skill-pr-scope-sweep/SKILL.md) | Final pass to identify missed items, edge cases, and risks before closing scope |
 | [`olsh-skill-pr-sculpt-code`](skills/olsh-skill-pr-sculpt-code/SKILL.md) | Reshape code for readability, naming, structure, TODOs, and reduced surface area |
 | [`olsh-skill-pr-test-plan`](skills/olsh-skill-pr-test-plan/SKILL.md) | Generate manual test plans with verified commands and pass/fail criteria |
-| [`olsh-skill-prepare-for-new-project`](skills/olsh-skill-prepare-for-new-project/SKILL.md) | Review a proposed file tree, reuse choices, visual walkthrough and fixture-based tests before bootstrapping an approved project |
+| [`olsh-skill-prepare-for-new-project`](skills/olsh-skill-prepare-for-new-project/SKILL.md) | Prepare a tabbed review with a storyboard, diagrams, explorable JSON and file trees, typed replay fixtures and approved setup |
 | [`olsh-skill-productionize`](skills/olsh-skill-productionize/SKILL.md) | Transform apps into production-ready deployments with framework-specific optimization |
 | [`olsh-skill-review-amex-offers`](skills/olsh-skill-review-amex-offers/SKILL.md) | Prioritize Amex offers from emails or screenshots and explain how to enroll manually. Use for Amex Offers enrollment, reviews of enrolled deals, and recurring best-offer notifications, especially Amazon or Nordstrom rewards |
 | [`olsh-skill-review-chain-halt`](skills/olsh-skill-review-chain-halt/SKILL.md) | Review protocol code for chain halt risks, non-determinism, and onchain behavior bugs |

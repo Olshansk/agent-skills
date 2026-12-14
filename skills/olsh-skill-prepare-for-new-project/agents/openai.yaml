@@ -1,7 +1,7 @@
 interface:
   display_name: "olsh-skill-prepare-for-new-project"
-  short_description: Plan structure, visuals, fixtures and project setup
-  default_prompt: Use $olsh-skill-prepare-for-new-project to research reuse, propose a file tree, show the end-to-end flow and define test fixtures before authorized setup.
+  short_description: Review a project visually with typed replay fixtures
+  default_prompt: Use $olsh-skill-prepare-for-new-project to research reuse, show a tabbed storyboard, sequence and component diagrams, expandable JSON and file trees, and typed fixture replays before authorized setup.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

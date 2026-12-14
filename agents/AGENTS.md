@@ -65,7 +65,11 @@ Use command examples only when they add task-specific value; avoid long command 
 
 - Add a Table of Contents for documentation.
 - Ignore the top level or deeply nested headers using `<!-- omit in toc -->`.
-- Prefer bullets and subheaders over long paragraphs, without overdoing it.
+- **Make text and generated HTML easy to skim.** Start substantial sections with 1–5 short bullets or steps. Bold the lead words and key values. Format counts, ranges, units and precision consistently.
+- **Orient readers first.** Put the takeaway and context before each diagram, tree, table or code block. Fold optional depth into clearly titled disclosures. Keep actions, risks and errors visible.
+- **Group related facts.** Use a quiet gray panel in HTML. Support keyboard focus and tap as well as hover for information buttons. Check narrow layouts, contrast and wrapping.
+- **Show the right diagram.** Prefer vertical sequence diagrams for interactions and component diagrams for architecture. Use responsive HTML, SVG or Mermaid according to legibility.
+- **Make structured data explorable.** Always syntax-highlight JSON and schemas. In HTML, add keyboard-accessible expand/collapse per object and array, expand/collapse all and a way to copy valid JSON. Distinguish tree folders, files and types using labels or icons as well as color. In Markdown, use language fences and details for long examples.
 - Start with the payoff, then details. Do not add filler like "this is scalable" without concrete value.
 - Always add syntax highlighting to fenced code blocks.
 - Follow documentation patterns from great products.
@@ -158,11 +162,13 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 
 - [`olsh-skill-blog-editor`](../skills/olsh-skill-blog-editor/SKILL.md) — Make minimal, voice-preserving edits to a blog post or a specified section.
 - [`olsh-skill-blogtrottr-add`](../skills/olsh-skill-blogtrottr-add/SKILL.md) — Add existing RSS/Atom feeds to Blogtrottr and verify subscription status and delivery settings.
+- [`olsh-skill-docs-idiot-proof`](../skills/olsh-skill-docs-idiot-proof/SKILL.md) — Review docs and HTML for short summaries, usable diagrams and readable data.
+- [`olsh-skill-golden-tests`](../skills/olsh-skill-golden-tests/SKILL.md) — Design golden comparisons and typed replay fixtures with independent evidence.
 - [`olsh-skill-lets-write`](../skills/olsh-skill-lets-write/SKILL.md) — Find the five newest TIX drafts with links to their PRs and editable Markdown files.
 - [`olsh-skill-macbook-authentication`](../skills/olsh-skill-macbook-authentication/SKILL.md) — Prefer an isolated `@Browser` session for authorized sign-ins. Try Google or GitHub first, then email or Google Voice.
 - [`olsh-skill-milestone-reviewer`](../skills/olsh-skill-milestone-reviewer/SKILL.md) — Perform a read-only milestone audit of a repository.
 - [`olsh-skill-post-dot-review`](../skills/olsh-skill-post-dot-review/SKILL.md) — Copyedit blog drafts, give optional Hacker News reader feedback, and sync the draft PR.
-- [`olsh-skill-prepare-for-new-project`](../skills/olsh-skill-prepare-for-new-project/SKILL.md) — Propose structure, visuals and fixture-based tests, then bootstrap the approved project.
+- [`olsh-skill-prepare-for-new-project`](../skills/olsh-skill-prepare-for-new-project/SKILL.md) — Show a tabbed design review with storyboards, component diagrams and typed replays, then bootstrap the approved project.
 - [`olsh-skill-socratic-tutor`](../skills/olsh-skill-socratic-tutor/SKILL.md) — Teach a topic through diagnostic questions, a skill map, and spaced review.
 - [`olsh-skill-todo-list`](../skills/olsh-skill-todo-list/SKILL.md) — Capture and organize concrete follow-up tasks in Todoist.
 
@@ -170,6 +176,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 
 - Lead with the answer, result, or decision needed.
 - Default to short bullets with one point each. Use clear, numbered headings for separate topics.
+- Lead substantial sections with 1–5 compact takeaways. Bold the useful words, format numbers with units and put the context before the visual. Keep simple answers short.
 - Keep the context needed to act or verify. Include more detail when asked or when it changes the decision.
 - Use emoji to make status and risks easy to scan. 🔴 Blocking, 🟠 high, 🟡 review, 🟢 all clear, ✅ done, ❌ failed, ⚠️ uncertain, ⏭️ skipped.
 - Use a compact table when it makes comparison or lookup easier. For risk, status, decision, and review tables, put `#` first and severity or status second.

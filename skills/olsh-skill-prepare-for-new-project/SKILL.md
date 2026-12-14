@@ -1,6 +1,6 @@
 ---
 name: olsh-skill-prepare-for-new-project
-description: Prepare a new project for dot. Research reuse, recommend a file tree, show the end-to-end journey and UI mockups, define fixture-based tests and bootstrap the approved plan. Use when the user asks to plan a new project, prepare a repo or turn an idea into an implementation handoff.
+description: Prepare a new project for dot. Research reuse, recommend a file tree, show a scannable interactive review and UI mockups, define typed replay fixtures and bootstrap the approved plan. Use when the user asks to plan a new project, prepare a repo or turn an idea into an implementation handoff.
 ---
 
 # olsh-skill-prepare-for-new-project
@@ -28,9 +28,13 @@ Reuse explicit decisions and approvals. A working mockup demonstrates a proposal
 
 Use the [design review guide](references/design-review.md) to deliver a concrete proposal before implementation.
 
+- **Default review** — Keep a simple project header and direct links to Demo, Storyboard, Structure, Installers and Tests. Adapt the labels and omit irrelevant views. Use the [review patterns](references/design-review.md#review-layout) and bundled JSON and tree viewers.
+- **Readability** — Lead with 1–5 bold takeaways, then a legible vertical diagram or example. Fold optional explanations and test procedures. Verify the narrow layout and keyboard controls.
+- **Shared packages** — Document common choices, examples, extension points and limits next to their owners. Show the second consumer when one exists.
+
 1. Recommend the smallest practical file tree, naming responsibilities, dependencies, shared tooling and what stays project-specific.
 2. Show a rendered end-to-end flow. For UI projects, include a storyboard, a visual for every proposed page or surface, meaningful failure states, colors and configuration defaults.
-3. Work through one representative input, independent ground truth, expected output and the end-to-end test that will verify it. Identify the replay and review process.
+3. Work through one representative input, independent ground truth, expected output and the end-to-end test that will verify it. Identify replay types such as screen, network and computer use, the evidence each can supply and how the reviewer checks it.
 4. Summarize tradeoffs, assumptions and decisions requiring alignment. In a plan-first request, stop here with the review artifacts and proposed next action.
 
 Once repository setup is in scope, preserve the design in the repository, using these files when useful:

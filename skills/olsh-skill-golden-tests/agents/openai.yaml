@@ -1,2 +1,4 @@
 interface:
   display_name: "olsh-skill-golden-tests"
+  short_description: "Design golden tests and typed replay fixtures"
+  default_prompt: "Use $olsh-skill-golden-tests to define replay inputs, independent expectations and a safe golden diff workflow."
