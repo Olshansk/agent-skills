@@ -86,7 +86,7 @@ Use command examples only when they add task-specific value; avoid long command 
 
 ## Git Workflow Integration
 
-- **Default:** The user commits manually. Follow the standing commit-and-push instruction for personal Codex customizations in [Custom Skills](#custom-skills).
+- Commit the changes you made for the task after checks pass. Keep unrelated work out of the commit.
 - Conventional commit format: `type(scope): description`.
 - Emoji prefixes: ✨ feat, 🐛 fix, 📝 docs, ♻️ refactor.
 - Run quality checks before commits.
