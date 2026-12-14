@@ -164,7 +164,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 - [`olsh-skill-blogtrottr-add`](../skills/olsh-skill-blogtrottr-add/SKILL.md) — Add existing RSS/Atom feeds to Blogtrottr and verify subscription status and delivery settings.
 - [`olsh-skill-docs-idiot-proof`](../skills/olsh-skill-docs-idiot-proof/SKILL.md) — Review docs and HTML for short summaries, usable diagrams and readable data.
 - [`olsh-skill-golden-tests`](../skills/olsh-skill-golden-tests/SKILL.md) — Design golden comparisons and typed replay fixtures with independent evidence.
-- [`olsh-skill-lets-write`](../skills/olsh-skill-lets-write/SKILL.md) — Find the five newest TIX drafts with links to their PRs and editable Markdown files.
+- [`olsh-skill-lets-write`](../skills/olsh-skill-lets-write/SKILL.md) — List the five newest TIX drafts with PR and local Markdown links, then open the selected draft in Codex’s Markdown editor.
 - [`olsh-skill-macbook-authentication`](../skills/olsh-skill-macbook-authentication/SKILL.md) — Prefer an isolated `@Browser` session for authorized sign-ins. Try Google or GitHub first, then email or Google Voice.
 - [`olsh-skill-milestone-reviewer`](../skills/olsh-skill-milestone-reviewer/SKILL.md) — Perform a read-only milestone audit of a repository.
 - [`olsh-skill-post-dot-review`](../skills/olsh-skill-post-dot-review/SKILL.md) — Copyedit blog drafts, give optional Hacker News reader feedback, and sync the draft PR.
