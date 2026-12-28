@@ -1,15 +1,39 @@
 ---
 name: olsh-skill-lets-write
-description: Start a writing session when Daniel says “let’s write” or asks for his latest TIX drafts. List the five newest TIX drafts with GitHub PR and local Markdown links, then open the selected draft in Codex’s built-in Markdown editor.
+description: When Daniel says “let’s write” or asks to prepare his blog for writing, sync his blog branches in both directions, clean up verified merges, keep 30 local branches and link the 10 most recently active drafts for offline editing. Also use for finding or opening a specific blog or TIX draft.
 ---
 
 # olsh-skill-lets-write
 
-Use `~/workspace/olshansk.github.io` and the GitHub repository `Olshansk/olshansk.github.io`.
+Work in `~/workspace/olshansk.github.io` with `Olshansk/olshansk.github.io` on GitHub.
+For **“let’s write”** or writing prep, run [sync](#sync), [cleanup](#cleanup) and [offline editing](#offline-editing) in order.
+For an explicit lookup, read-only request or opening one file, skip unrelated sync and cleanup.
+Never merge PRs, change draft status, rewrite prose or publish during prep.
 
-1. Query live open draft PRs on GitHub, newest first by PR creation time. Keep scanning until you have five distinct entries or run out of drafts. Verify each PR's changed files and include only added or modified Markdown entries under `content/tix/`, including quote and reading captures. Use the file path for classification, since TIX PR titles use different prefixes. Use GitHub draft status to determine eligibility.
-2. Verify each selected PR's head branch, commit, and repository. Reuse its editable worktree if present, preferring an existing `writing/pr-<number>` checkout. Confirm the worktree points to the same repository and PR branch. If a clean checkout is behind, fetch the exact head and fast-forward it. Preserve local edits and unpublished commits. If they prevent an update, link the local file and flag that it differs from the PR.
-3. If no matching worktree exists, fetch and verify the PR head, then create a local branch tracking it in a dedicated worktree under `~/.codex/worktrees/blog-pr-<number>-<slug>/olshansk.github.io`. Attach new worktrees to the Codex chat when supported. Verify that every linked Markdown file exists and is writable.
-4. Return a compact list in newest-first order. For each entry, give its title, a GitHub draft PR link, and a clickable absolute link to the actual local Markdown file. If fewer than five qualify or a checkout is unavailable, show the available entries and identify any missing local link.
-5. When Daniel picks a draft, open its verified worktree file in the Codex desktop side panel. If Daniel already named the draft, open it directly once the file is verified. When available, call `open_in_codex` with a `file` target, the absolute path, and right-panel placement. Use **Source** to edit the Markdown and **Preview** to read it rendered. If panel opening is unavailable, provide the absolute file link so Daniel can open it in Codex.
-6. Reread the latest saved Markdown from that same worktree before making requested edits. Treat editing, commits, pushes, and publication as separate requests.
+## Sync
+
+1. Read repo instructions and `make help`. Verify both origin URLs, live default branch (currently `main`), local branches, upstreams, stashes and every worktree, including detached and missing ones. Check staged, unstaged, untracked and ignored files, submodules, locks and in-progress Git operations. Preserve recovery refs before pruning or rebasing. Never upload private snapshots.
+2. Fetch all branch heads with `git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'`. Run the read-only planner below. It checks GitHub and prints candidates. If offline, offer existing writable drafts with a stale-data warning and skip destructive operations.
+3. Reconcile **every active branch before trimming**, including the default. Map aliases like `writing/pr-N` to their verified upstream and avoid duplicate branches. Review local changes, check for sensitive or unrelated files, run appropriate tests and commit only intended changes on their own branch. For identical untracked copies verify the remote blob and preserve a backup before fast-forwarding. Keep unpublished writing off the default branch.
+4. Fast-forward behind branches. Push ahead commits to their matching heads. For divergence, rebase only unpublished local commits onto the fetched **same branch**, check that the edits survived, test and push normally. Abort a conflicting sync rebase, preserve both sides and flag it. Never force-push content or rebase all drafts onto main just to refresh them. Track new active branches on origin. Check missing upstreams against merge and deletion history before recreating anything.
+5. Fetch and rerun the planner after changes. Verify pushed IDs against GitHub. Resolve every `review_local` item before dropping a local branch. Save dormant private or retired local-only tips under unique `refs/lets-write/archive/...` refs and report them.
+
+Run the planner from the installed skill or its repository directory.
+
+```bash
+uv run --no-project --python '>=3.12' python ~/workspace/agent-skills/skills/olsh-skill-lets-write/scripts/writing_plan.py
+```
+
+## Cleanup
+
+1. Recheck open PR heads and bases, branch protection and live tips. Remove a remote branch only if its current tip is an ancestor of the default, or its exact PR head was merged to the default and the merge commit is reachable there. Protect open work, changed tips, forks and the default. Use a deletion refspec with an explicit expected-OID lease. Verify absence. Check already deleted upstreams against the original merged PR head before removing their local copies.
+2. Remove clean merged worktrees, including verified detached checkouts. Before pruning missing registrations, check their indexes for staged data. Preserve unique files and local submodule work. Never force-remove dirty worktrees.
+3. Keep **30 local branches total**, including the default and the newest 29 remaining branches. The planner ranks by latest tip commit or matching open PR creation/update in UTC, with branch name as tie-breaker. Create missing tracking branches. For older unmerged branches remove only redundant local worktrees and local branches after confirming equal live GitHub tips. Leave their remote branches and PRs intact. Keep unsafe exceptions and explain them.
+4. Rerun the planner and check `git branch`, upstream names and tip IDs. Report the count, sync exceptions, cleanup and archives. Enforce this limit each prep run, without background deletion hooks.
+
+## Offline editing
+
+1. Use the planner’s newest **10** writing candidates across blog posts, TIX, quotes, readings and reviews. Check the changed Markdown, title, head repository, branch, SHA and PR state. Skip incidental edits, closed PRs and duplicates. Prefer the actual draft over notes or indexes. Honor explicit filters or a named draft. If fewer qualify, say how many were available.
+2. Reuse a verified matching worktree or create a dedicated tracking checkout under `~/.codex/worktrees/blog-pr-<number>-<slug>/olshansk.github.io`. Use a stable branch slug when there is no PR. Keep one draft per worktree. Confirm each file exists, is writable and matches its intended branch. Flag local differences.
+3. Return numbered titles, absolute local Markdown links for any editor, VS Code links using `vscode://file/<absolute-path-without-leading-slash>` and matching PR links where available. Link the actual checkout, never a detached copy.
+4. When Daniel picks a draft, open the verified file in the requested editor. By default use Codex’s right-hand Markdown panel with Source and Preview when available. Reread the saved file before editing. Preserve work saved offline for the next sync.
