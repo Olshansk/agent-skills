@@ -1,0 +1,6 @@
+interface:
+  display_name: "olsh-rss-review"
+  short_description: "Rank RSS and Hacker News articles for a daily digest"
+  default_prompt: "Use $olsh-rss-review to review new verified feed items and prepare a short reading digest."
+policy:
+  allow_implicit_invocation: true

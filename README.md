@@ -42,10 +42,11 @@ Then ask your agent to run any installed skill:
 
 ## Available Skills
 
-Each personal skill uses the same lowercase `olsh-skill-<name>` for its directory, invocation name, Markdown title, and Codex display title. Edit reusable Codex customizations here, run `make test` and `make link-skills`, then commit and push.
+Each personal skill uses the same lowercase `olsh-<name>` for its directory, invocation name, Markdown title, and Codex display title. Edit reusable Codex customizations here, run `make test` and `make link-skills`, then commit and push.
 
 | Skill | Description |
 | ----- | ----------- |
+| [`olsh-rss-review`](skills/olsh-rss-review/SKILL.md) | Review verified RSS and Hacker News items, rank them by relevance and prepare a private daily digest |
 | [`olsh-skill-agent-persona-set`](skills/olsh-skill-agent-persona-set/SKILL.md) | Prime the agent with a behavioral persona for the conversation |
 | [`olsh-skill-blog-editor`](skills/olsh-skill-blog-editor/SKILL.md) | Make minimal, voice-preserving edits to a blog post or a specified section |
 | [`olsh-skill-blogtrottr-add`](skills/olsh-skill-blogtrottr-add/SKILL.md) | Add existing RSS/Atom feeds to Blogtrottr with duplicate checks and verified email delivery |

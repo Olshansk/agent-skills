@@ -52,7 +52,7 @@ The target also links this repo’s skills into `~/.agents/skills/` for Codex us
 - `agents/` — global agent instructions (`AGENTS.md`, `MEMORIES.md`), symlinked to `~/.claude/`, `~/.codex/`, `~/.gemini/`
 - `skills/` — installable skills
   - `olsh-skill-session-commit`, `olsh-skill-skills-dashboard` — **Polished** (official distribution)
-  - `olsh-skill-*` — **Personal** (local use, slash-command style)
+  - `olsh-*` — **Personal** (local use, slash-command style)
   - `olsh-skill-makefile` — **Personal** (template-driven Makefile creation)
 - `personal/` — personal configurations and references (ignored by git)
   - `configs/` — tool configuration snapshots (Claude, Gemini, Codex)
@@ -101,7 +101,7 @@ skills/<skill-name>/
 - When `agents/openai.yaml` is present, `interface.display_name` must exactly match the skill directory name so Codex autocomplete shows the invocation name
 
 **Naming conventions:**
-- Personal global skills use the same lowercase `olsh-skill-<kebab-name>` slug for the directory, frontmatter `name`, first Markdown heading, and Codex `interface.display_name`.
+- Personal global skills use the same lowercase `olsh-<kebab-name>` slug for the directory, frontmatter `name`, first Markdown heading, and Codex `interface.display_name`.
 - Repo-specific skills: prefix with the repo name (e.g., `grove-`, `pocket-`) or ask if ambiguous
 - Personal skills published here use the same name in Codex and GitHub.
 

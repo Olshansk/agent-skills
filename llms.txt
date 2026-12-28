@@ -2,40 +2,55 @@
 
 - README.md
 - AGENTS.md
-- skills/README.md
-- skills/session-commit/SKILL.md
-- skills/session-commit/references/change-proposal-format.md
-- skills/skills-dashboard/SKILL.md
-- skills/skills-dashboard/scripts/scrape_and_build.py
 
-## Polished Skills
+## Personal Skills
 
-- skills/session-commit/SKILL.md
-- skills/skills-dashboard/SKILL.md
-
-## Personal Skills (cmd-*)
-
-- skills/cmd-chain-halt-code-reviewer/SKILL.md
-- skills/cmd-clean-code/SKILL.md
-- skills/cmd-code-cleanup/SKILL.md
-- skills/cmd-pr-sweep/SKILL.md
+- skills/olsh-rss-review/SKILL.md
+- skills/olsh-skill-agent-persona-set/SKILL.md
+- skills/olsh-skill-blog-editor/SKILL.md
+- skills/olsh-skill-blogtrottr-add/SKILL.md
+- skills/olsh-skill-code-what/SKILL.md
+- skills/olsh-skill-codex-review-plan/SKILL.md
+- skills/olsh-skill-codex-review-unstaged/SKILL.md
+- skills/olsh-skill-docs-idiot-proof/SKILL.md
+- skills/olsh-skill-done-check/SKILL.md
+- skills/olsh-skill-email-md/SKILL.md
 - skills/olsh-skill-gh-issue/SKILL.md
-- skills/cmd-idiot-proof-docs/SKILL.md
-- skills/cmd-mermaid-diagram/SKILL.md
+- skills/olsh-skill-golden-tests/SKILL.md
+- skills/olsh-skill-latest-msg/SKILL.md
+- skills/olsh-skill-lets-write/SKILL.md
+- skills/olsh-skill-macbook-authentication/SKILL.md
+- skills/olsh-skill-makefile-improve/SKILL.md
+- skills/olsh-skill-makefile/SKILL.md
+- skills/olsh-skill-mermaid-render/SKILL.md
+- skills/olsh-skill-milestone-reviewer/SKILL.md
+- skills/olsh-skill-olshanskify/SKILL.md
+- skills/olsh-skill-plan-store/SKILL.md
+- skills/olsh-skill-post-dot-review/SKILL.md
 - skills/olsh-skill-pr-build-context/SKILL.md
 - skills/olsh-skill-pr-conflict-resolver/SKILL.md
 - skills/olsh-skill-pr-description/SKILL.md
+- skills/olsh-skill-pr-edgecase/SKILL.md
+- skills/olsh-skill-pr-follow-up/SKILL.md
+- skills/olsh-skill-pr-gh-comments/SKILL.md
 - skills/olsh-skill-pr-review-prepare/SKILL.md
+- skills/olsh-skill-pr-scope-sweep/SKILL.md
+- skills/olsh-skill-pr-sculpt-code/SKILL.md
 - skills/olsh-skill-pr-test-plan/SKILL.md
+- skills/olsh-skill-prepare-for-new-project/SKILL.md
 - skills/olsh-skill-productionize/SKILL.md
-- skills/cmd-python-stylizer/SKILL.md
-- skills/cmd-rfc-review/SKILL.md
-- skills/cmd-rss-feed-generator/SKILL.md
-- skills/cmd-scope-sweep/SKILL.md
-- skills/debug-timeouts/SKILL.md
-- skills/makefile/SKILL.md
+- skills/olsh-skill-review-amex-offers/SKILL.md
+- skills/olsh-skill-review-chain-halt/SKILL.md
+- skills/olsh-skill-review-rfc/SKILL.md
+- skills/olsh-skill-session-commit/SKILL.md
+- skills/olsh-skill-skills-dashboard/SKILL.md
+- skills/olsh-skill-skills-local-repo/SKILL.md
+- skills/olsh-skill-skills-review/SKILL.md
+- skills/olsh-skill-socratic-tutor/SKILL.md
+- skills/olsh-skill-todo-list/SKILL.md
+- skills/olsh-skill-write-proofread/SKILL.md
 
-External references:
+## External references
 
 - https://agentskills.io/home
 - https://agentskills.io/specification#skill-md-format

@@ -150,9 +150,9 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 - After creating or changing a personal Codex customization, validate it, sync the installed version from `agent-skills`, then commit and push the repository change.
 - Use `make link-skills` in `~/workspace/agent-skills` to install personal skills and global instructions through symlinks in Codex, Claude, and Gemini. Edit the repository source.
 - After `npx skills add olshansk/agent-skills`, run `make link-skills` in `~/workspace/agent-skills` to restore direct symlinks.
-- Skill directories contain `SKILL.md` with YAML frontmatter. Most `olsh-skill-*` skills have `disable-model-invocation: true`; `olsh-skill-plan-store` may auto-trigger on phrases like "store this plan" or "save this plan for later".
+- Skill directories contain `SKILL.md` with YAML frontmatter. Most `olsh-*` skills have `disable-model-invocation: true`; `olsh-skill-plan-store` may auto-trigger on phrases like "store this plan" or "save this plan for later".
 - Naming conventions:
-  - Personal global skills use the same lowercase `olsh-skill-<kebab-name>` slug in the directory, `SKILL.md` frontmatter `name`, top-level Markdown title, and Codex `agents/openai.yaml` field `interface.display_name`.
+  - Personal global skills use the same lowercase `olsh-<kebab-name>` slug in the directory, `SKILL.md` frontmatter `name`, top-level Markdown title, and Codex `agents/openai.yaml` field `interface.display_name`.
   - Repo-specific skills use the repo name prefix, or ask if ambiguous.
 - See `../README.md#available-skills` for the canonical skill catalog.
 - Reference skill: `olsh-skill-makefile/` contains Makefile conventions, templates, and patterns.
@@ -160,6 +160,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 
 ### Task skills <!-- omit in toc -->
 
+- [`olsh-rss-review`](../skills/olsh-rss-review/SKILL.md) — Review verified RSS and Hacker News items, rank them by relevance and prepare a private daily digest.
 - [`olsh-skill-blog-editor`](../skills/olsh-skill-blog-editor/SKILL.md) — Make minimal, voice-preserving edits to a blog post or a specified section.
 - [`olsh-skill-blogtrottr-add`](../skills/olsh-skill-blogtrottr-add/SKILL.md) — Add existing RSS/Atom feeds to Blogtrottr and verify subscription status and delivery settings.
 - [`olsh-skill-docs-idiot-proof`](../skills/olsh-skill-docs-idiot-proof/SKILL.md) — Review docs and HTML for short summaries, usable diagrams and readable data.

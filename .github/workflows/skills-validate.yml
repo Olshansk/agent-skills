@@ -42,8 +42,8 @@ jobs:
               if not meta.get('description'):
                   errors.append(f'{skill_md}: missing description')
               expected = skill_md.parent.name
-              if not re.fullmatch(r'olsh-skill-[a-z0-9]+(?:-[a-z0-9]+)*', expected) or len(expected) > 64:
-                  errors.append(f'{skill_md}: use olsh-skill-<kebab-name> and at most 64 characters')
+              if not re.fullmatch(r'olsh-[a-z0-9]+(?:-[a-z0-9]+)*', expected) or len(expected) > 64:
+                  errors.append(f'{skill_md}: use olsh-<kebab-name> and at most 64 characters')
               config = skill_md.parent / 'agents' / 'openai.yaml'
               interface = (yaml.safe_load(config.read_text()) or {}).get('interface', {}) if config.is_file() else {}
               if interface.get('display_name') != expected:
