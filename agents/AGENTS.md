@@ -147,6 +147,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 - When asked to update, edit, or create a skill, always work in `~/workspace/agent-skills/skills/<skill-name>/` regardless of current directory.
 - When any personal skill changes, update `~/workspace/agent-skills/README.md` and relevant agent metadata so the skill stays discoverable.
 - Keep reusable personal Codex customizations, including skills, shared prompts, global agent instructions, and Codex skill metadata, in `~/workspace/agent-skills`. Workstation settings belong in `~/workspace/configs`.
+- Document the tools and workflows in use and how to find their settings. Avoid `.env` files for personal configuration. Keep reusable instructions in Git, user-specific preferences and references in private files under `~/.config/<skill>/` (directory mode 700, file mode 600), and credentials in the existing password manager or Keychain. Never persist one-time codes or put private values in the repository.
 - After creating or changing a personal Codex customization, validate it, sync the installed version from `agent-skills`, then commit and push the repository change.
 - Use `make link-skills` in `~/workspace/agent-skills` to install personal skills and global instructions through symlinks in Codex, Claude, and Gemini. Edit the repository source.
 - After `npx skills add olshansk/agent-skills`, run `make link-skills` in `~/workspace/agent-skills` to restore direct symlinks.
@@ -160,14 +161,14 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 
 ### Task skills <!-- omit in toc -->
 
-- [`olsh-computer-cleanup`](../skills/olsh-computer-cleanup/SKILL.md) — Audit Mac storage, clean approved caches and review app and local model retention.
+- [`olsh-computer-cleanup`](../skills/olsh-computer-cleanup/SKILL.md) — Audit Mac storage, clean approved caches, review apps and compare local models by speed, memory and context.
 - [`olsh-rss-review`](../skills/olsh-rss-review/SKILL.md) — Review verified RSS and Hacker News items, rank them by relevance and prepare a private daily digest.
 - [`olsh-skill-blog-editor`](../skills/olsh-skill-blog-editor/SKILL.md) — Make minimal, voice-preserving edits to a blog post or a specified section.
 - [`olsh-skill-blogtrottr-add`](../skills/olsh-skill-blogtrottr-add/SKILL.md) — Add existing RSS/Atom feeds to Blogtrottr and verify subscription status and delivery settings.
 - [`olsh-skill-docs-idiot-proof`](../skills/olsh-skill-docs-idiot-proof/SKILL.md) — Review docs and HTML for short summaries, usable diagrams and readable data.
 - [`olsh-skill-golden-tests`](../skills/olsh-skill-golden-tests/SKILL.md) — Design golden comparisons and typed replay fixtures with independent evidence.
 - [`olsh-skill-lets-write`](../skills/olsh-skill-lets-write/SKILL.md) — Sync blog branches both ways, clean up merged work, keep 30 local branches and link the 10 latest drafts for offline editing.
-- [`olsh-skill-macbook-authentication`](../skills/olsh-skill-macbook-authentication/SKILL.md) — Prefer an isolated `@Browser` session for authorized sign-ins. Try Google or GitHub first, then email or Google Voice.
+- [`olsh-skill-macbook-authentication`](../skills/olsh-skill-macbook-authentication/SKILL.md) — Handle authorized sign-ins with Google or GitHub first, then secure 1Password autofill or email and Google Voice verification.
 - [`olsh-skill-milestone-reviewer`](../skills/olsh-skill-milestone-reviewer/SKILL.md) — Perform a read-only milestone audit of a repository.
 - [`olsh-skill-post-dot-review`](../skills/olsh-skill-post-dot-review/SKILL.md) — Copyedit blog drafts, give optional Hacker News reader feedback, and sync the draft PR.
 - [`olsh-skill-prepare-for-new-project`](../skills/olsh-skill-prepare-for-new-project/SKILL.md) — Show a tabbed design review with storyboards, component diagrams and typed replays, then bootstrap the approved project.
@@ -180,6 +181,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 - Default to short bullets with one point each. Use clear, numbered headings for separate topics.
 - Lead substantial sections with 1–5 compact takeaways. Bold the useful words, format numbers with units and put the context before the visual. Keep simple answers short.
 - Keep the context needed to act or verify. Include more detail when asked or when it changes the decision.
+- When something needs the user's attention, put the marker next to the affected item. Use 🟡 or ⚠️ for a decision, uncertainty or nonblocking review. Use 🔴 or 🚨 for an urgent blocker, security issue or risk of data loss. State what happened, why it matters and the specific next action. Keep routine updates unmarked.
 - Use emoji to make status and risks easy to scan. 🔴 Blocking, 🟠 high, 🟡 review, 🟢 all clear, ✅ done, ❌ failed, ⚠️ uncertain, ⏭️ skipped.
 - Use a compact table when it makes comparison or lookup easier. For risk, status, decision, and review tables, put `#` first and severity or status second.
 - Create a Markdown table preview and include the `mdtt` tip when the user asks for a preview or a reusable table file.
