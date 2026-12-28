@@ -46,6 +46,7 @@ Each personal skill uses the same lowercase `olsh-<name>` for its directory, inv
 
 | Skill | Description |
 | ----- | ----------- |
+| [`olsh-computer-cleanup`](skills/olsh-computer-cleanup/SKILL.md) | Audit Mac storage, clean approved caches and review app and local model retention |
 | [`olsh-rss-review`](skills/olsh-rss-review/SKILL.md) | Review verified RSS and Hacker News items, rank them by relevance and prepare a private daily digest |
 | [`olsh-skill-agent-persona-set`](skills/olsh-skill-agent-persona-set/SKILL.md) | Prime the agent with a behavioral persona for the conversation |
 | [`olsh-skill-blog-editor`](skills/olsh-skill-blog-editor/SKILL.md) | Make minimal, voice-preserving edits to a blog post or a specified section |

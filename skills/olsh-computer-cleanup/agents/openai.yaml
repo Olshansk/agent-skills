@@ -1,0 +1,4 @@
+interface:
+  display_name: "olsh-computer-cleanup"
+  short_description: "Review Mac storage and clean approved apps and caches"
+  default_prompt: "Use $olsh-computer-cleanup to check disk usage, respect my keep list and identify cleanup opportunities."
