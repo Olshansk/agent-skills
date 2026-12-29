@@ -1,0 +1,48 @@
+# From Google Photos to a travel story <!-- omit in toc -->
+
+**Import → Reconstruct → Visualize → Reminisce → Personalize → Share**
+
+The goal is to make documenting a trip feel like reminiscing about it.
+
+- [Start a trip](#start-a-trip)
+- [The six steps](#the-six-steps)
+- [How a photo becomes a caption](#how-a-photo-becomes-a-caption)
+
+## Start a trip
+
+Attach an album ZIP or paste a Google Photos album link that Codex can open.
+Then use this prompt with [`olsh-travel-story`](SKILL.md).
+
+> Use $olsh-travel-story to turn this album into a travel journal.
+> Build the map and timeline first so I can look through the photos.
+> Then walk me through the trip one stop at a time.
+> Ask me one question at a time and turn my answers into captions in my own voice.
+> Keep the captions editable in a ChatGPT Space and let me review the website before publishing.
+
+## The six steps
+
+| Step | What happens |
+| --- | --- |
+| 📸 **Import** | Give Codex a Google Photos album or ZIP. |
+| 🔍 **Reconstruct** | Combine timestamps, GPS coordinates when available, visual clues and recognizable landmarks to reconstruct the trip. |
+| 🗺️ **Visualize** | Generate an interactive website with a daily timeline, a map and a photo gallery for each stop. |
+| 🎙️ **Reminisce** | Walk through each stop together, one at a time, using photos to prompt memories. |
+| ✍️ **Personalize** | Turn your spoken or written answers into captions in your own voice, editable in ChatGPT Spaces. |
+| 🌎 **Share** | Review the draft, then publish a mobile-friendly website with a permanent URL when you're ready. |
+
+## How a photo becomes a caption
+
+Imagine a photo of a pizza box with one slice left.
+
+> **Codex** — Who got the last slice?
+>
+> **You** — Mom said she was full, then she had the last slice.
+>
+> **Caption** — Mom said she was full. Then she had the last slice.
+
+The caption goes into the draft beside that photo and into the matching row of your editable table.
+You can skip a stop, correct a detail or pause and come back later.
+
+To pick up where you left off, use this prompt in the same trip.
+
+> Use $olsh-travel-story to resume our conversation at the next unfinished stop. Show me the photos first.
