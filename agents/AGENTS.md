@@ -175,6 +175,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 - [`olsh-skill-prepare-for-new-project`](../skills/olsh-skill-prepare-for-new-project/SKILL.md) — Show a tabbed design review with storyboards, component diagrams and typed replays, then bootstrap the approved project.
 - [`olsh-skill-socratic-tutor`](../skills/olsh-skill-socratic-tutor/SKILL.md) — Teach a topic through diagnostic questions, a skill map, and spaced review.
 - [`olsh-skill-todo-list`](../skills/olsh-skill-todo-list/SKILL.md) — Capture and organize concrete follow-up tasks in Todoist.
+- [`olsh-travel-story`](../skills/olsh-travel-story/SKILL.md) — Build a mapped journal from trip photos and capture memories one stop at a time.
 
 ## Communication Format Preferences
 

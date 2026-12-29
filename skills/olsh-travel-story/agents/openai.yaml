@@ -1,0 +1,4 @@
+interface:
+  display_name: "olsh-travel-story"
+  short_description: "Turn travel photos and memories into a shareable journal"
+  default_prompt: "Use $olsh-travel-story to turn my Google Photos album into a map and day-by-day journal, then talk through each stop with me."
