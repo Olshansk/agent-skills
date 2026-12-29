@@ -1,0 +1,26 @@
+# @project@ <!-- omit in toc -->
+
+A Python CLI that greets a user by name.
+
+- [Quick start](#quick-start)
+- [Development](#development)
+
+## Quick start
+
+With uv and Make installed, sync dependencies.
+
+```sh
+make setup
+```
+
+Try a personalized greeting.
+
+```sh
+uv run --locked @project@ --name Ada
+```
+
+## Development
+
+- Run `make help` to list commands and `make check` to validate changes.
+- Add dependencies with `uv add` and commit `uv.lock` alongside `pyproject.toml`.
+- Edit `src/app/__init__.py` and cover command behavior in `tests/test_cli.py`.

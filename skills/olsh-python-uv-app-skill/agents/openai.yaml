@@ -1,0 +1,4 @@
+interface:
+  display_name: "olsh-python-uv-app-skill"
+  short_description: "Scaffold a tested Python app with uv and Make"
+  default_prompt: "Use $olsh-python-uv-app-skill to scaffold a Python CLI with uv."

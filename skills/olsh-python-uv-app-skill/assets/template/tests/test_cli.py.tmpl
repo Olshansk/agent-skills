@@ -1,0 +1,13 @@
+import subprocess
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    "args, expected", [([], "Hello, world!"), (["--name", "Ada"], "Hello, Ada!")]
+)
+def test_cli(args, expected):
+    result = subprocess.run(
+        ["@project@", *args], check=True, capture_output=True, text=True
+    )
+    assert result.stdout == expected + "\n"

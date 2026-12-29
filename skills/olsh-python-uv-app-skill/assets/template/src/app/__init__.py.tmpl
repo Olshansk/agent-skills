@@ -1,0 +1,11 @@
+"""Command line interface for @project@."""
+
+import argparse
+
+
+def main() -> None:
+    """Greet the named user."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--name", default="world")
+    args = parser.parse_args()
+    print(f"Hello, {args.name}!")

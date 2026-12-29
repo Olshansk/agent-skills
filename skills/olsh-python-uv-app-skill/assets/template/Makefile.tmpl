@@ -1,0 +1,26 @@
+.PHONY: help setup run test check format
+
+help:
+	@echo "setup   Install dependencies and create uv.lock"
+	@echo "run     Run @project@"
+	@echo "test    Run CLI tests"
+	@echo "check   Check lockfile, formatting, lint and tests"
+	@echo "format  Format Python sources"
+
+setup:
+	uv sync
+
+run:
+	uv run --locked @project@
+
+test:
+	uv run --locked pytest -q
+
+check:
+	uv lock --check
+	uv run --locked ruff format --check .
+	uv run --locked ruff check .
+	$(MAKE) test
+
+format:
+	uv run --locked ruff format .
