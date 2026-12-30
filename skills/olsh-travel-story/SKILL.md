@@ -1,6 +1,6 @@
 ---
 name: olsh-travel-story
-description: Build or update a shareable travel journal from a Google Photos album, ZIP or photo folder. Reconstruct the trip from capture times and visual clues, interview the traveler one stop at a time, or sync an editable caption table with an existing journal.
+description: Build or update a shareable travel journal from a Google Photos album, ZIP or media folder. Prepare size-limited 720p clips for mixed photo and video galleries. Reconstruct the trip from capture times and visual clues, interview the traveler one stop at a time, or sync an editable caption table with an existing journal.
 ---
 
 # olsh-travel-story
@@ -8,6 +8,7 @@ description: Build or update a shareable travel journal from a Google Photos alb
 Start where the traveler is. For a new album, make a browsable first draft before the interview. For an existing story, open the requested stop and resume there. A request for captions alone needs no album reimport.
 
 - [Reconstruct the trip](#reconstruct-the-trip)
+- [Prepare videos](#prepare-videos)
 - [Build the journal](#build-the-journal)
 - [Talk through the photos](#talk-through-the-photos)
 - [Keep captions editable](#keep-captions-editable)
@@ -32,13 +33,19 @@ npm exec --yes --ignore-scripts --package=exiftool-vendored.pl@13.69.0 -- uv run
 4. Combine local time, geography and changes of scene. A sign on a storefront can separate a walk from a café an hour later. A dinner photo at home can differ from the pickup location. Validate a place using several clues before pinning it. Group bursts without discarding distinct frames. Repeated visits and simultaneous outings by different people need distinct stops.
 5. Check unverified clocks against known events, especially after midnight or across time zones. For multi-zone trips normalize each leg separately. Keep the photo time separate from the show's start or a confirmed reservation. Preserve approximate labels. If a place remains uncertain, use a supported area or leave it unpinned and ask with the photo in view.
 
-On a refresh, match content IDs and existing associations first. Preserve corrections, covers, credits, opt-outs and old links. Reconcile each unique photo to exactly one stop, a specific exclusion or an unresolved item. Report missing coverage. Keep videos as evidence unless the requested output includes them.
+On a refresh, match content IDs and existing associations first. Preserve corrections, covers, credits, opt-outs and old links. Reconcile each unique photo and video to exactly one stop, a specific exclusion or an unresolved item. Report coverage separately. Honor photo-only requests.
+
+## Prepare videos
+
+- For a mixed journal, follow [Prepare the clips](references/videos.md). Default to **720p** and a **40 MB combined MP4 budget** unless the traveler specifies another limit. Use the helper on the private import. Keep camera originals untouched.
+- Match each clip by local capture time, neighboring photos and visible landmarks. Review scenes and sound before publishing. Keep excluded clips and posters out of both the source push and the deployed archive.
+- During an update, reuse reviewed encodes when they already fit. Check that every intended clip and poster appears once. Compare playback, colors and framing against the originals.
 
 ## Build the journal
 
 - Reuse the user's existing journal and publishing workflow. For a new story, create a mobile-first, day-by-day website. Start with the timeline and a map toggle. Link pins and rows both ways, fit the selected day and show separate outings without drawing a fictitious route. Make a day or a single visit easy to share.
-- Use a memorable cover for each stop, then chronological photos. Keep a counter, swipe, full-screen viewing, left/right for photos and up/down for stops. Preserve portrait framing. Show reliable local photo times in the expanded view. Keep the stop cards simple. Omit empty photo frames and generic filler.
-- Keep one durable stop ID per visit, independent of title, row position and photo order. Use `#<id>/1` for the stop link and preserve old photo links when reordering. Keep private evidence and the mapping from media hashes to public image names separate from the display data.
+- Keep the chosen cover, then interleave photos and clips by capture time. Allow video-only stops. Use one counter, swipe, full-screen viewing, left/right for media and up/down for stops. Preserve portrait framing and show local times in the viewer. Keep cards simple and omit empty frames.
+- Keep one durable stop ID per visit, independent of title, row position and photo order. Use `#<id>/1` for the stop link and preserve old photo and video links when reordering. Keep private evidence and the mapping from media hashes to public image names separate from the display data.
 - Maintain a private JSON array of stops in display order, or adapt the trusted project's data to this shape. Required fields are `id`, ISO `date`, display `time`, `title` and `note`. Keep extra fields such as `photos`, `address`, `point`, `category` and `parallel` intact. The website must render the actual note field. Use safe text nodes and vetted links.
 
 ## Talk through the photos
@@ -74,5 +81,5 @@ uv run --no-project python scripts/captions.py "$WORK/current.json" --site "$SIT
 ## Verify and share
 
 - Use display copies with EXIF removed. Inspect captions, visible sensitive details, addresses and coordinates. Generalize homes. Keep original files, private album links, tickets, raw metadata, receipts and interview state out of the public bundle.
-- Serve only the preview directory on loopback. Check actual images, mobile layout, day changes, map selection, swipes, keyboard navigation, caption wrapping, old deep links and the longest gallery. Reopen a saved caption after refresh.
+- Serve only the preview directory on loopback. Check actual images, on-demand video and audio, mobile layout, day changes, map selection, swipes, keyboard navigation, caption wrapping, old deep links and the longest gallery. Reopen a saved caption after refresh.
 - Publish only when authorized. For an existing ChatGPT Site use the Sites workflow, retain its project, URL and audience, then verify the published result. Report what is live, what remains in draft and any gaps.
