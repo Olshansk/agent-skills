@@ -6,6 +6,7 @@
 ## Personal Skills
 
 - skills/olsh-computer-cleanup/SKILL.md
+- skills/olsh-remarkable-pdf-reflect/SKILL.md
 - skills/olsh-rss-review/SKILL.md
 - skills/olsh-skill-agent-persona-set/SKILL.md
 - skills/olsh-skill-blog-editor/SKILL.md
