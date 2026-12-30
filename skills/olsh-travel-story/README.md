@@ -35,7 +35,8 @@ Then use this prompt with [`olsh-travel-story`](SKILL.md).
 
 > Mix the videos into the timeline at the right places. Keep them at 720p and under 40 MB combined. Let me review the clips with sound before sharing.
 
-- **On a phone**, swipe between photos and video previews. Tap a play badge to load a clip.
+- **Play** the clip right in its timeline card. On a phone, swipe to browse the gallery.
+- **Expand** with the top-right button to keep watching from the same moment. Close the viewer to return to a paused clip.
 - **On an existing site**, keep each photo link working, even if a video now comes before it.
 - **For a different budget**, specify the combined video size in MB. The [video guide](references/videos.md) covers compression, privacy and playback checks.
 

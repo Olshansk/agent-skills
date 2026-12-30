@@ -93,7 +93,7 @@ Each personal skill uses the same lowercase `olsh-<name>` for its directory, inv
 | [`olsh-skill-socratic-tutor`](skills/olsh-skill-socratic-tutor/SKILL.md) | Tutor through one question at a time, a skill map, and spaced review |
 | [`olsh-skill-todo-list`](skills/olsh-skill-todo-list/SKILL.md) | Capture and organize concrete follow-up tasks in Todoist |
 | [`olsh-skill-write-proofread`](skills/olsh-skill-write-proofread/SKILL.md) | Proofread publishable writing for mechanical errors, clarity, structure, logic, weak arguments, links, and image/text consistency |
-| [`olsh-travel-story`](skills/olsh-travel-story/SKILL.md) | Map Google Photos and budgeted 720p videos, then capture each stop’s story through conversation. [Six steps and starter prompt](skills/olsh-travel-story/README.md) |
+| [`olsh-travel-story`](skills/olsh-travel-story/SKILL.md) | Map a Google Photos album, play 720p clips inline or expanded and capture each stop’s story through conversation. [Six steps and starter prompt](skills/olsh-travel-story/README.md) |
 
 ### 3rd Party Skills
 

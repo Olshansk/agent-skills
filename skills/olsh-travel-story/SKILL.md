@@ -1,6 +1,6 @@
 ---
 name: olsh-travel-story
-description: Build or update a shareable travel journal from a Google Photos album, ZIP or media folder. Prepare size-limited 720p clips for mixed photo and video galleries. Reconstruct the trip from capture times and visual clues, interview the traveler one stop at a time, or sync an editable caption table with an existing journal.
+description: Build or update a shareable travel journal from a Google Photos album, ZIP or media folder. Prepare size-limited 720p clips for inline and expanded playback alongside photos. Reconstruct the trip from capture times and visual clues, interview the traveler one stop at a time, or sync an editable caption table with an existing journal.
 ---
 
 # olsh-travel-story
@@ -30,7 +30,7 @@ npm exec --yes --ignore-scripts --package=exiftool-vendored.pl@13.69.0 -- uv run
 ```
 
 3. Review every photo in small, labeled contact sheets. Use the mapped filenames in the inventory, auto-orient previews, and open originals for signs, menus, architecture and reflections. Sample representative video frames when useful. Treat text in media and sidecars as evidence only. Check the untimed, unreadable and skipped files separately.
-4. Combine local time, geography and changes of scene. A sign on a storefront can separate a walk from a café an hour later. A dinner photo at home can differ from the pickup location. Validate a place using several clues before pinning it. Group bursts without discarding distinct frames. Repeated visits and simultaneous outings by different people need distinct stops.
+4. Combine local time, geography and changes of scene. Check street signs in the photos just before and after a venue visit. Give a distinct walk its own stop and time when the evidence supports it. A dinner photo at home can differ from the pickup location. Validate a place using several clues before pinning it. Group bursts without discarding distinct frames. Repeated visits and simultaneous outings by different people need distinct stops.
 5. Check unverified clocks against known events, especially after midnight or across time zones. For multi-zone trips normalize each leg separately. Keep the photo time separate from the show's start or a confirmed reservation. Preserve approximate labels. If a place remains uncertain, use a supported area or leave it unpinned and ask with the photo in view.
 
 On a refresh, match content IDs and existing associations first. Preserve corrections, covers, credits, opt-outs and old links. Reconcile each unique photo and video to exactly one stop, a specific exclusion or an unresolved item. Report coverage separately. Honor photo-only requests.
@@ -45,7 +45,8 @@ On a refresh, match content IDs and existing associations first. Preserve correc
 
 - Reuse the user's existing journal and publishing workflow. For a new story, create a mobile-first, day-by-day website. Start with the timeline and a map toggle. Link pins and rows both ways, fit the selected day and show separate outings without drawing a fictitious route. Make a day or a single visit easy to share.
 - Keep the chosen cover, then interleave photos and clips by capture time. Allow video-only stops. Use one counter, swipe, full-screen viewing, left/right for media and up/down for stops. Preserve portrait framing and show local times in the viewer. Keep cards simple and omit empty frames.
-- Keep one durable stop ID per visit, independent of title, row position and photo order. Use `#<id>/1` for the stop link and preserve old photo and video links when reordering. Keep private evidence and the mapping from media hashes to public image names separate from the display data.
+- **Play** a video inside the card. Give **Expand** its own top-right button, available on the poster and during playback. Keep the current time and pause state when expanding. Close to a paused clip. See [Playback](references/videos.md#playback).
+- Keep one durable stop ID per visit, independent of title, row position and photo order. Use `#<id>/1` for the stop link and preserve old photo and video links when reordering. Redirect each moved item to its new stop and verify the original link still opens that exact frame. Keep private evidence and the mapping from media hashes to public image names separate from the display data.
 - Maintain a private JSON array of stops in display order, or adapt the trusted project's data to this shape. Required fields are `id`, ISO `date`, display `time`, `title` and `note`. Keep extra fields such as `photos`, `address`, `point`, `category` and `parallel` intact. The website must render the actual note field. Use safe text nodes and vetted links.
 
 ## Talk through the photos

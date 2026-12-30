@@ -5,6 +5,7 @@
 - [Prepare the clips](#prepare-the-clips)
 - [Check the budget](#check-the-budget)
 - [Place each video](#place-each-video)
+- [Playback](#playback)
 - [Verify the release](#verify-the-release)
 
 ## Prepare the clips
@@ -37,11 +38,17 @@ uv run --no-project scripts/prepare_videos.py "$WORK/import" "$WORK/review-720" 
 
 - Check the time zone and the beginning, middle and end of the clip. Distinguish a walk to a venue from the event itself. Use a new stable stop ID for a distinct visit. Leave descriptions blank where no memory was provided.
 - Keep the existing cover. Insert each video at the right point alongside stills, retaining every old link number. Allocate unused IDs for new items. Use neutral public filenames and keep the private mapping outside Git.
-- Show a play indicator and duration on each poster, with one count for the whole gallery. In a long album, provide a shortcut to the next video. Use a single player with native controls and `playsinline`. Set `preload="none"` and attach the MP4 source on an explicit tap or keypress.
-- Pause and detach the source on navigation or close. Leave the seek bar usable. Test swiping, arrow keys and expanded viewing across both media types. Verify that moving past a video never starts sound.
+- Show a play indicator and duration on each poster, with one count for the whole gallery. In a long album, provide a shortcut to the next video.
+
+## Playback
+
+- **Play in place.** The poster, duration badge and video shortcut should start playback in the card. Use one player with native controls, `playsinline` and `preload="none"`. Attach a source only on a deliberate play action.
+- **Expand separately.** Keep a labeled top-right button beside the poster button, available even while playing. Match the photo viewer. Expanding a poster leaves it ready to play. Expanding an active player preserves the time and whether it was playing or paused.
+- **Return quietly.** Closing the viewer pauses the clip at the same position in its card. Stop playback and release the source when hiding a card, changing stops or moving to another item. Never start the next clip automatically.
+- **Protect the controls.** Keep swipes and gallery buttons clear of the seek bar. Let the focused player handle its own keys. A failed load should leave a visible way to retry.
 
 ## Verify the release
 
 1. Reconcile unique IDs, durations, frame counts, rotation, first audio track and byte totals. Check for location, camera and capture metadata in the exports. Review spoken details and visible personal information separately.
-2. Serve the preview on loopback with byte-range support. Open an old photo link, a mixed gallery and a video-only stop on phone and desktop layouts. Verify play, seek, exit, loading failure and navigation back to photos.
+2. Serve the preview on loopback with byte-range support. Open an old photo link, a mixed gallery and a video-only stop on phone and desktop layouts. Try Play and Expand in both orders. Check the playback position across expansion, pause on close, seeking, retry after a failed load and silent navigation back to photos.
 3. Copy only approved media and matching posters into the publishable project. Inspect the staged files and archive for stray originals or private material. Preserve the existing URL and audience when publishing an update. Report the deployed count, size and any exceptions.

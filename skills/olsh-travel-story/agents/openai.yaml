@@ -1,4 +1,4 @@
 interface:
   display_name: "olsh-travel-story"
-  short_description: "Map travel photos, videos and memories in a journal"
-  default_prompt: "Use $olsh-travel-story to map my album into a day-by-day journal, prepare 720p videos for review alongside photos, then talk through each stop with me."
+  short_description: "Map travel photos and play videos inline or expanded"
+  default_prompt: "Use $olsh-travel-story to map my album into a day-by-day journal, let me play 720p clips in each card or expand them, then talk through each stop with me."
