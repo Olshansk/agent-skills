@@ -181,6 +181,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 ## Communication Format Preferences
 
 - Lead with the answer, result, or decision needed.
+- For every blog or TIX draft, provide three clickable links in order — **Draft PR**, **Editable Draft** (absolute local Markdown path), **Live preview (local)** (the article URL). Start or reuse a loopback Hugo server for the matching worktree, verify the rendered article and keep the server running for at least three hours unless asked otherwise. If a link is unavailable, explain why in its place.
 - Default to short bullets with one point each. Use clear, numbered headings for separate topics.
 - Lead substantial sections with 1–5 compact takeaways. Bold the useful words, format numbers with units and put the context before the visual. Keep simple answers short.
 - Keep the context needed to act or verify. Include more detail when asked or when it changes the decision.

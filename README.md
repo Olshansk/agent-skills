@@ -62,7 +62,7 @@ Each personal skill uses the same lowercase `olsh-<name>` for its directory, inv
 | [`olsh-skill-gh-issue`](skills/olsh-skill-gh-issue/SKILL.md) | Create structured GitHub issues from conversation context using `gh` CLI |
 | [`olsh-skill-golden-tests`](skills/olsh-skill-golden-tests/SKILL.md) | Design golden tests and typed replay fixtures, with Make targets, snapshot storage, diff review and controlled updates |
 | [`olsh-skill-latest-msg`](skills/olsh-skill-latest-msg/SKILL.md) | Store or retrieve the latest agent message to `/tmp/agents/{agent}/` |
-| [`olsh-skill-lets-write`](skills/olsh-skill-lets-write/SKILL.md) | Sync blog branches both ways, clean up merged work, keep 30 local branches and link the 10 latest drafts for offline editing |
+| [`olsh-skill-lets-write`](skills/olsh-skill-lets-write/SKILL.md) | Sync blog branches both ways, clean up merged work, keep 30 local branches and link the 10 latest drafts for offline editing with PRs, Markdown and local Hugo previews |
 | [`olsh-skill-macbook-authentication`](skills/olsh-skill-macbook-authentication/SKILL.md) | Handle authorized sign-ins with Google or GitHub first, then secure 1Password autofill or email and Google Voice verification. |
 | [`olsh-skill-makefile`](skills/olsh-skill-makefile/SKILL.md) | Create or improve Makefiles with templates (python-uv, fastapi, nodejs, go, flutter), generated `##@` section help, and generated `TODO.md` |
 | [`olsh-skill-makefile-improve`](skills/olsh-skill-makefile-improve/SKILL.md) | Review Makefile foundations and propose approval-gated improvements to helpers, templates, tests, and docs |
@@ -116,6 +116,8 @@ It shows publisher distribution, install counts, top skills, and the long-tail p
 ![Skills Dashboard](skills-dashboard.png)
 
 ## How It Works
+
+Codex and Claude Code share [global instructions](agents/AGENTS.md) through `make link-skills`. Put reusable preferences there and workflow details in the relevant skill. Private Codex memories stay outside this public repository.
 
 ### Symlink Architecture <!-- omit in toc -->
 
