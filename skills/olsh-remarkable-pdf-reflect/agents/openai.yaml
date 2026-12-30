@@ -1,4 +1,4 @@
 interface:
   display_name: "olsh-remarkable-pdf-reflect"
   short_description: "Pair reMarkable highlights with handwritten notes"
-  default_prompt: "Use $olsh-remarkable-pdf-reflect to turn my annotated PDF into a page-by-page Markdown review with each note next to its highlight."
+  default_prompt: "Use $olsh-remarkable-pdf-reflect to turn my annotated PDF into a page-by-page Markdown review with one italicized opening line linking the original and my annotated PDF, then each note next to its highlight."

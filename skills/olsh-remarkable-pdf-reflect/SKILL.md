@@ -34,6 +34,8 @@ Save a UTF-8 `<document>-review.md` in the requested destination or alongside th
 ```markdown
 # Review of "A Walk Home" by "Alex Rivera"
 
+*This is a reflection from reading the original article ["A Walk Home"](https://author.example/a-walk-home) by Alex Rivera. My annotated reading of it is available [here](https://reader.example/pdfs/a-walk-home.pdf).*
+
 ## Page 1
 
 * [Circled the station on the map]
@@ -51,14 +53,9 @@ Save a UTF-8 `<document>-review.md` in the requested destination or alongside th
 ## Page 2
 
 *No highlights or handwritten notes.*
-
-## References
-
-- [My annotated PDF](https://reader.example/pdfs/a-walk-home.pdf)
-- [Original article](https://author.example/a-walk-home)
 ```
 
-- Use the reader's verified hosted copy first and the author's or publisher's canonical PDF or document second. For an authorized site draft, follow its asset conventions and verify the PDF link in the preview.
+- Start every review and TIX draft with one italicized Markdown line immediately after the title or frontmatter, before any reflection or page headings. Link the quoted title to the original source, name the author, and link “here” to the reader’s annotated PDF. Adapt “article” to the source type. Omit the closing References section. For an authorized site draft, follow its asset conventions and verify the PDF link in the preview.
 - If hosting is pending, use a working relative link to the local annotated PDF and say so in the handoff. Keep files private until the user authorizes publication. If a source or byline is missing, flag it explicitly and ask for just the missing detail. Never invent a URL.
 
 ## Verify

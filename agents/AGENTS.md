@@ -163,7 +163,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 
 - [`olsh-computer-cleanup`](../skills/olsh-computer-cleanup/SKILL.md) — Audit Mac storage, clean approved caches, review apps and compare local models by speed, memory and context.
 - [`olsh-python-uv-app-skill`](../skills/olsh-python-uv-app-skill/SKILL.md) — Scaffold a Python CLI with uv, Make, pytest and Ruff.
-- [`olsh-remarkable-pdf-reflect`](../skills/olsh-remarkable-pdf-reflect/SKILL.md) — Turn a reMarkable PDF into a page-by-page Markdown review pairing highlights with handwritten notes.
+- [`olsh-remarkable-pdf-reflect`](../skills/olsh-remarkable-pdf-reflect/SKILL.md) — Open with italicized links to the original and annotated PDF, then pair highlights with handwritten notes by page.
 - [`olsh-rss-review`](../skills/olsh-rss-review/SKILL.md) — Review verified RSS and Hacker News items, rank them by relevance and prepare a private daily digest.
 - [`olsh-skill-blog-editor`](../skills/olsh-skill-blog-editor/SKILL.md) — Make minimal, voice-preserving edits to a blog post or a specified section.
 - [`olsh-skill-blogtrottr-add`](../skills/olsh-skill-blogtrottr-add/SKILL.md) — Add existing RSS/Atom feeds to Blogtrottr and verify subscription status and delivery settings.
