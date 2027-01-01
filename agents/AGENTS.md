@@ -161,6 +161,7 @@ When modifying shell config, edit files in `~/workspace/configs/zshrc.d/` (not `
 
 ### Task skills <!-- omit in toc -->
 
+- [`olsh-cleanup`](../skills/olsh-cleanup/SKILL.md) — Reconcile Chief of Staff, Todoist, calendar, email and active projects; propose and verify a bounded cleanup.
 - [`olsh-computer-cleanup`](../skills/olsh-computer-cleanup/SKILL.md) — Audit Mac storage, clean approved caches, review apps and compare local models by speed, memory and context.
 - [`olsh-python-uv-app-skill`](../skills/olsh-python-uv-app-skill/SKILL.md) — Scaffold a Python CLI with uv, Make, pytest and Ruff.
 - [`olsh-remarkable-pdf-reflect`](../skills/olsh-remarkable-pdf-reflect/SKILL.md) — Open with italicized links to the original and annotated PDF, then pair highlights with handwritten notes by page.

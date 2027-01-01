@@ -46,6 +46,7 @@ Each personal skill uses the same lowercase `olsh-<name>` for its directory, inv
 
 | Skill | Description |
 | ----- | ----------- |
+| [`olsh-cleanup`](skills/olsh-cleanup/SKILL.md) | Reconcile a Chief of Staff plan, Todoist, calendar, email and active projects; propose and verify a bounded cleanup |
 | [`olsh-computer-cleanup`](skills/olsh-computer-cleanup/SKILL.md) | Audit Mac storage, clean approved caches, review apps and compare local models by speed, memory and context |
 | [`olsh-python-uv-app-skill`](skills/olsh-python-uv-app-skill/SKILL.md) | Scaffold a Python CLI with uv, Make, pytest and Ruff |
 | [`olsh-remarkable-pdf-reflect`](skills/olsh-remarkable-pdf-reflect/SKILL.md) | Open with italicized links to the original and annotated PDF, then pair highlights with handwritten notes by page |

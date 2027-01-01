@@ -1,0 +1,4 @@
+interface:
+  display_name: "olsh-cleanup"
+  short_description: "Align Chief of Staff, calendar, email, and tasks"
+  default_prompt: "Use $olsh-cleanup to reconcile my Chief of Staff plan, Todoist, calendar and email, and recommend what to finish or defer."
